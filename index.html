@@ -1,0 +1,1962 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.text blockquote{margin:1.1em 0;padding:.2em 0 .2em 1.1em;border-left:3px solid #b3261e;font-style:italic}
+.text blockquote footer{margin-top:.45em;font-size:.85em;font-style:normal;opacity:.75}
+</style></head><body>
+<title>Летов. Путь</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Концепция: самиздат на ксероксе. Чёрные и белые главы чередуются, как листы, склеенные встык; края рваные, проволока вместо линеек, печать шершавая. Цвет почти не нужен, красный только в полосе прогресса. */
+:root {
+  --ink: #0b0b0b;
+  --ink-2: #161616;
+  --paper: #ecebe6;
+  --paper-2: #d8d6cd;
+  --grey: #8d8d89;
+  --red: #b3261e;
+  --f-display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --f-body: "PT Serif", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", "Courier New", monospace;
+  --f-hand: "Caveat", "Segoe Script", cursive;
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='28' viewBox='0 0 160 28'><g fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><path d='M0 14 C13 7 27 7 40 14 C53 21 67 21 80 14 C93 7 107 7 120 14 C133 21 147 21 160 14'/><path d='M0 14 C13 21 27 21 40 14 C53 7 67 7 80 14 C93 21 107 21 120 14 C133 7 147 7 160 14'/></g></svg>");
+  --tear: polygon(0 100%, 0 40%, 3% 62%, 6% 28%, 9% 55%, 12% 18%, 15% 50%, 19% 34%, 22% 66%, 26% 22%, 30% 56%, 33% 40%, 37% 72%, 41% 28%, 44% 50%, 48% 14%, 52% 56%, 56% 34%, 60% 62%, 63% 24%, 67% 52%, 71% 30%, 75% 66%, 79% 34%, 82% 56%, 86% 20%, 90% 52%, 93% 30%, 96% 62%, 100% 36%, 100% 100%);
+  --wire: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='28' viewBox='0 0 160 28'><g fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'><path d='M0 14 C13 7 27 7 40 14 C53 21 67 21 80 14 C93 7 107 7 120 14 C133 21 147 21 160 14'/><path d='M0 14 C13 21 27 21 40 14 C53 7 67 7 80 14 C93 21 107 21 120 14 C133 7 147 7 160 14'/></g><g fill='black'><path d='M79 12.6 L67 3 L80.6 11.8 Z M81.4 12 L94 4 L82.6 13.2 Z M79 15.6 L66 24.5 L80.6 16.4 Z M81.4 16.2 L95 23 L82.6 15 Z'/><ellipse cx='80' cy='14' rx='3.2' ry='2.4' transform='rotate(-25 80 14)'/></g></svg>");
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .9  0 0 0 0 .9  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme: dark;
+}
+.dark  { --bg: var(--ink);   --fg: var(--paper); --soft: #9a9a96; --line: #3a3a3a; --ghost: #333333; --note-bg: var(--paper-2); --note-fg: var(--ink); }
+.light { --bg: var(--paper); --fg: var(--ink);   --soft: #55554f; --line: #b9b7ae; --ghost: #bdbbb2; --note-bg: var(--ink); --note-fg: var(--paper); }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 100px; }
+body {
+  background: var(--ink); color: var(--paper);
+  font-family: var(--f-body); font-size: 1.125rem; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--ink);
+}
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+.rough { filter: url(#rough); }
+
+/* проволока */
+.wire { height: 28px; background: currentColor; color: var(--fg, var(--paper));
+  -webkit-mask: var(--wire) repeat-x center / 160px 28px; mask: var(--wire) repeat-x center / 160px 28px; }
+
+/* шапка */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--ink); border-bottom: 1px solid #3a3a3a; }
+.top .wrap { display: flex; align-items: center; gap: 1.25rem; height: 52px; }
+.brand { font-family: var(--f-display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .95rem; white-space: nowrap; color: var(--paper); text-decoration: none; }
+.nav { position: relative; display: flex; justify-content: center; gap: .35rem; overflow-x: auto; min-width: 0; scrollbar-width: none; flex: 1; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .04em; color: var(--grey); text-decoration: none; padding: .4rem .7rem; white-space: nowrap; }
+.nav a:hover { color: var(--paper); }
+.nav a.collection-link { margin: 0; color: var(--paper); border: 0; border-bottom: 2px solid var(--line); padding-inline: .7rem; letter-spacing: .04em; background: transparent; }
+.nav a.collection-link:hover { color: var(--paper); background: rgba(255,255,255,.08); }
+.nav a[aria-current="true"] { background: var(--paper); color: var(--ink); }
+.nav a:focus-visible, .brand:focus-visible, .btn:focus-visible, .rail:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+/* проволока-прогресс: колючки с годами начала глав */
+.top .wrap.wirebar { display: block; position: relative; height: 42px; padding: 0; width: 100%; max-width: 1100px; }
+.wirebar .track, .wirebar .fill {
+  position: absolute; left: 0; right: 0; top: 0; height: 28px;
+  -webkit-mask: var(--wave) repeat-x 0 0 / 160px 28px; mask: var(--wave) repeat-x 0 0 / 160px 28px;
+}
+.wirebar .track { background: #3a3a3a; }
+.wirebar .fill { background: var(--paper); clip-path: inset(0 100% 0 0); }
+.barb {
+  position: absolute; top: 0; left: 0; translate: -50% 0; width: 44px; display: flex; flex-direction: column; align-items: center;
+  text-decoration: none; color: #6a6a66;
+}
+.barb .x {
+  display: block; width: 32px; height: 28px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='64 0 32 28'><path d='M79 12.6 L67 3 L80.6 11.8 Z M81.4 12 L94 4 L82.6 13.2 Z M79 15.6 L66 24.5 L80.6 16.4 Z M81.4 16.2 L95 23 L82.6 15 Z'/><ellipse cx='80' cy='14' rx='3.2' ry='2.4' transform='rotate(-25 80 14)'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='64 0 32 28'><path d='M79 12.6 L67 3 L80.6 11.8 Z M81.4 12 L94 4 L82.6 13.2 Z M79 15.6 L66 24.5 L80.6 16.4 Z M81.4 16.2 L95 23 L82.6 15 Z'/><ellipse cx='80' cy='14' rx='3.2' ry='2.4' transform='rotate(-25 80 14)'/></svg>") center / contain no-repeat;
+}
+.barb .yr { font-family: var(--f-mono); font-size: .68rem; line-height: 1; margin-top: 3px; letter-spacing: .02em; }
+.barb:hover, .barb:focus-visible { color: var(--paper); outline: none; }
+.barb.passed { color: var(--paper); }
+.barb.current .x { color: var(--red); }
+.barb.current .yr { color: var(--paper); }
+.barb, .barb .yr { transition: color .4s ease; }
+/* Кнопки отметок в режиме открытой главы должны иметь тот же вид и геометрию, что и ссылки. */
+.barb.cb { appearance: none; -webkit-appearance: none; border: 0; margin: 0; padding: 0; background: transparent; font: inherit; line-height: normal; cursor: pointer; }
+.barb .x { transition: color .4s ease, scale .4s ease; }
+.barb.current .x { scale: 1.15; }
+
+/* секции: рваный верх */
+.sec { position: relative; background: var(--bg); color: var(--fg); }
+.sec + .sec::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -27px; height: 28px; background: var(--bg);
+  clip-path: var(--tear); pointer-events: none;
+}
+
+/* обложка */
+.hero { overflow: hidden; padding-block: clamp(40px, 9vw, 110px) clamp(56px, 9vw, 110px); }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(236,235,230,.2) 1.3px, transparent 1.8px); background-size: 8px 8px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 15%, #000 85%); mask-image: linear-gradient(115deg, transparent 15%, #000 85%);
+}
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); }
+.hero .wrap { position: relative; z-index: 1; }
+.hero .wire { margin-bottom: clamp(28px, 5vw, 56px); }
+.hero .wire.bottom { margin: clamp(28px, 5vw, 56px) 0 0; }
+.eyebrow { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--grey); margin: 0 0 1rem; }
+.hero h1 {
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase; line-height: .86;
+  font-size: clamp(5.5rem, 25vw, 18rem); letter-spacing: -.02em; margin: 0;
+  text-shadow: 6px 5px 0 #3b3b3b;
+}
+.hero .sub { font-family: var(--f-display); font-size: clamp(1.4rem, 3.6vw, 2.4rem); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin: 1.5rem 0 0; max-width: 24ch; line-height: 1.15; text-wrap: balance; }
+.hero .lead { max-width: 38rem; margin: 2rem 0 0; font-size: 1.2rem; }
+.byline { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem; font-family: var(--f-mono); font-size: .78rem; }
+.byline span { border: 1px solid var(--paper); padding: .25rem .6rem; }
+.hero .ghost-year {
+  position: absolute; right: -2vw; top: 4%; z-index: 0; pointer-events: none; user-select: none;
+  font-family: var(--f-display); font-weight: 700; line-height: .8; white-space: nowrap;
+  font-size: clamp(8rem, 38vw, 30rem); color: transparent; -webkit-text-stroke: 1px #2c2c2c;
+}
+
+/* портрет на фоне обложки: серый ксерокс, который растворяется в чёрном слева */
+.hero-img {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(78%, 1000px); z-index: 0; pointer-events: none;
+  background: url("hero.webp") 62% 28% / cover no-repeat #000;
+  filter: grayscale(1) contrast(1.2) brightness(.24);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 30%, #000 62%);
+  mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.55) 30%, #000 62%);
+}
+.hero-img::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(11,11,11,.35) 0, transparent 30%, transparent 60%, rgba(11,11,11,.85) 100%);
+}
+@media (max-width: 700px) {
+  .hero-img { width: 100%; filter: grayscale(1) contrast(1.15) brightness(.17); background-position: 70% 20%;
+    -webkit-mask-image: none; mask-image: none; }
+}
+
+/* фотография, приклеенная скотчем */
+.photo {
+  position: relative; margin: 2.75rem 0 2.25rem; padding: 12px 12px 0; rotate: -1.2deg;
+  background: #f4f3ee; color: var(--ink);
+  box-shadow: 0 1px 0 rgba(0,0,0,.2), 0 14px 28px -10px rgba(0,0,0,.45);
+}
+.photo::before {
+  content: ""; position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: 2deg;
+  background: rgba(150,148,140,.6); z-index: 1;
+}
+.photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.12) brightness(.96); }
+.photo.cover { rotate: .8deg; }
+.photo.cover img { filter: none; }
+.photo.photo-compact {
+  width: min(80%, 460px);
+  margin-inline: auto;
+}
+.photo figcaption { font-family: var(--f-hand); font-size: 1.6rem; line-height: 1.2; padding: .55rem .25rem .7rem; }
+@media (min-width: 900px) {
+  .photo { margin-inline: -4.5rem; }
+}
+
+/* глава */
+.band { position: relative; overflow: hidden; padding-block: clamp(48px, 8vw, 96px) clamp(16px, 3vw, 32px); }
+.band .ghost {
+  position: absolute; left: 0; top: 50%; translate: 0 -50%; white-space: nowrap; pointer-events: none; user-select: none;
+  font-family: var(--f-display); font-weight: 700; line-height: .8;
+  font-size: clamp(7rem, 30vw, 24rem); color: transparent; -webkit-text-stroke: 1.5px var(--ghost); will-change: transform;
+}
+.band .wrap { position: relative; z-index: 1; }
+.stamp {
+  display: inline-block; font-family: var(--f-mono); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase;
+  border: 2px solid var(--fg); padding: .3rem .7rem; margin: 0 0 1rem; rotate: -2deg;
+}
+.band h2 {
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase; line-height: .95;
+  font-size: clamp(2.8rem, 10vw, 6.6rem); margin: 0; text-wrap: balance; letter-spacing: -.005em;
+}
+.band .years { font-family: var(--f-mono); color: var(--soft); margin: .9rem 0 0; font-size: .95rem; }
+
+.text { padding-block: clamp(24px, 5vw, 56px) clamp(56px, 8vw, 96px); }
+.text .col { max-width: 40rem; margin: 0 auto; }
+.text p { margin: 0 0 1.4rem; }
+.text p:first-child::first-letter {
+  font-family: var(--f-display); font-weight: 700; background: var(--fg); color: var(--bg);
+  float: left; font-size: 3.6rem; line-height: 1; padding: .12rem .5rem 0; margin: .2rem .7rem 0 0;
+}
+.pull { max-width: 62rem; margin: clamp(8px, 2vw, 24px) auto 0; rotate: -1deg; }
+.pull span {
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: .01em;
+  font-size: clamp(1.8rem, 5.4vw, 3.6rem); line-height: 1.3; text-wrap: balance;
+  background: var(--fg); color: var(--bg); padding: .04em .3em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* юридическая пометка о запрещённой организации */
+.legal-note {
+  max-width: 48rem;
+  margin: 1.35rem auto 1.6rem;
+  padding: .9rem 1.05rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  background: var(--note-bg);
+  color: var(--note-fg);
+  font: .88rem/1.55 var(--f-body);
+}
+.legal-note__label {
+  display: block;
+  margin-bottom: .35rem;
+  font: 500 .72rem/1.4 var(--f-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.nbp-mark { white-space: nowrap; }
+.nbp-mark sup { font: 500 .72em/0 var(--f-mono); }
+
+.note {
+  position: relative; max-width: 40rem; margin: 2rem auto 1.4rem; padding: 1.1rem 1.3rem; rotate: 1deg;
+  background: var(--note-bg); color: var(--note-fg);
+  font-family: var(--f-hand); font-size: 1.4rem; line-height: 1.35; font-weight: 500;
+}
+.note::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; translate: -50% 0; rotate: -3deg;
+  background: rgba(150,148,140,.55);
+}
+.note b { font-family: var(--f-mono); font-weight: 500; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: .3rem; }
+.note .lyr { font-family: var(--f-mono); font-size: .92rem; font-weight: 400; line-height: 1.8; margin: .35rem 0 0; }
+.col h3 { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.15; letter-spacing: .02em; margin: 2.4rem 0 .2rem; }
+
+/* альбомы */
+.disc { padding-block: clamp(56px, 8vw, 100px); }
+.disc h2 { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.4rem, 8vw, 4.8rem); line-height: 1; margin: 0 0 .5rem; }
+.disc .hint { font-family: var(--f-mono); font-size: .82rem; color: var(--soft); margin: 0 0 1.5rem; }
+.disc-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+.ctrls { display: flex; gap: .5rem; padding-bottom: 1.5rem; }
+.btn { font-family: var(--f-mono); font-size: 1rem; width: 44px; height: 44px; border: 2px solid var(--fg); background: transparent; color: var(--fg); cursor: pointer; }
+.btn:hover { background: var(--fg); color: var(--bg); }
+.rail { display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 6px 1.25rem; scrollbar-width: thin; scrollbar-color: var(--grey) transparent; }
+.card {
+  position: relative; flex: 0 0 min(78vw, 290px); min-width: 0; scroll-snap-align: start; background: var(--paper); color: var(--ink);
+  padding: 1.4rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: .6rem; min-height: 270px;
+}
+.card:nth-child(odd) { rotate: -1.2deg; }
+.card:nth-child(even) { rotate: 1deg; margin-top: 8px; }
+.card::before { content: ""; position: absolute; top: -11px; left: 50%; width: 70px; height: 22px; translate: -50% 0; rotate: -3deg; background: rgba(150,148,140,.6); }
+.card .yr { font-family: var(--f-display); font-weight: 700; font-size: 3.4rem; line-height: 1; font-variant-numeric: tabular-nums; border-bottom: 3px solid var(--ink); padding-bottom: .4rem; }
+.card h3 { font-family: var(--f-display); text-transform: uppercase; font-weight: 600; font-size: 1.35rem; line-height: 1.1; margin: 0; letter-spacing: .02em; }
+.card p { margin: 0; font-size: .98rem; line-height: 1.55; color: #2a2a28; }
+
+/* магнитофон */
+.player { padding-block: clamp(56px, 8vw, 100px); }
+.player h2 { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.4rem, 8vw, 4.8rem); line-height: 1; margin: 0 0 .5rem; }
+.player .hint { font-family: var(--f-mono); font-size: .82rem; color: var(--soft); margin: 0 0 2rem; }
+.deck-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.deck {
+  background: var(--ink); color: var(--paper); padding: 1.25rem 1.25rem 1.5rem; rotate: -.8deg; min-width: 0;
+  box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 18px 32px -14px rgba(0,0,0,.5);
+}
+.cass { position: relative; aspect-ratio: 320 / 200; container-type: inline-size; }
+.cass svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.now {
+  position: absolute; left: 9%; right: 9%; top: 11%; height: 30%; color: var(--ink);
+  display: flex; align-items: baseline; gap: .5em; font-family: var(--f-hand); font-weight: 700;
+  font-size: 1.5rem; font-size: 8.6cqw; line-height: 1.1; overflow: hidden;
+}
+.now-n { font-family: var(--f-mono); font-weight: 500; font-size: .5em; letter-spacing: .06em; flex: none; }
+.now-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reel { transform-box: fill-box; transform-origin: center; animation: spin 2.2s linear infinite; animation-play-state: paused; }
+.playing .reel { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.seek { position: relative; height: 28px; margin-top: 1.4rem; }
+.seek .t, .seek .f {
+  position: absolute; inset: 0;
+  -webkit-mask: var(--wave) repeat-x 0 0 / 160px 28px; mask: var(--wave) repeat-x 0 0 / 160px 28px;
+}
+.seek .t { background: #3a3a3a; }
+.seek .f { background: var(--paper); clip-path: inset(0 100% 0 0); }
+.seek input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seek input:disabled { cursor: default; }
+.seek:focus-within { outline: 2px solid var(--paper); outline-offset: 4px; }
+.times { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: .78rem; color: var(--grey); margin-top: .25rem; font-variant-numeric: tabular-nums; }
+.ctl { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: 1rem; }
+.cbtn { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 2px solid var(--paper); background: transparent; color: var(--paper); cursor: pointer; }
+.cbtn.big { width: 64px; height: 56px; background: var(--paper); color: var(--ink); }
+.cbtn svg { width: 22px; height: 22px; fill: currentColor; }
+.cbtn:hover:not(:disabled) { background: var(--paper); color: var(--ink); }
+.cbtn.big:hover:not(:disabled) { background: #fff; }
+.cbtn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.cbtn:disabled { opacity: .35; cursor: default; }
+.cbtn .i-pause { display: none; }
+.playing .cbtn .i-play { display: none; }
+.playing .cbtn .i-pause { display: block; }
+.tl { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.tl:empty { display: none; }
+.tl li { border-top: 1px solid var(--line); }
+.tl button {
+  width: 100%; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; column-gap: .75rem; align-items: baseline; text-align: left;
+  padding: .85rem .5rem; background: transparent; color: var(--fg); border: 0; cursor: pointer; font: inherit;
+}
+.tl button:hover, .tl button:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+.tl button[aria-current="true"] { background: var(--fg); color: var(--bg); }
+.tl .n { font-family: var(--f-mono); font-size: .85rem; }
+.tl .tt { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; font-size: 1.25rem; letter-spacing: .02em; line-height: 1.15; overflow-wrap: anywhere; }
+.tl .ss { font-family: var(--f-mono); font-size: .78rem; opacity: .75; }
+.tracks .note { margin: 0; }
+@media (max-width: 760px) {
+  .deck-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel { animation: none; }
+}
+
+/* цитаты: газетная вырезка */
+.text .quote {
+  clear: both;
+  position: relative; max-width: 40rem; margin: 2.75rem auto; padding: 3.4rem 1.75rem 1.4rem; rotate: .6deg;
+  background: var(--note-bg); color: var(--note-fg);
+  clip-path: polygon(0 3%, 5% 0, 10% 3.5%, 16% .5%, 22% 3%, 29% 0, 35% 3%, 42% .5%, 49% 3.5%, 56% 0, 63% 3%, 70% .8%, 77% 3.5%, 84% 0, 91% 3%, 100% .5%, 100% 97%, 94% 100%, 88% 96.5%, 80% 100%, 73% 97%, 65% 100%, 58% 96.5%, 50% 100%, 43% 97%, 35% 100%, 28% 96.5%, 20% 100%, 13% 97%, 6% 100%, 0 96.5%);
+}
+.text .quote::before {
+  content: "\00AB"; position: absolute; top: .9rem; left: 1.1rem;
+  font-family: var(--f-display); font-weight: 700; font-size: 6rem; line-height: .6;
+  color: transparent; -webkit-text-stroke: 2px var(--note-fg); opacity: .55;
+}
+.text .quote p { margin: 0; font-family: var(--f-body); font-style: italic; font-size: 1.3rem; line-height: 1.5; text-wrap: pretty; }
+.text .quote p:first-child::first-letter { float: none; background: none; color: inherit; font: inherit; padding: 0; margin: 0; }
+.text .quote cite {
+  display: block; margin-top: 1.1rem; padding-top: .7rem; border-top: 1px solid currentColor;
+  font-family: var(--f-mono); font-style: normal; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; text-align: right; line-height: 1.5;
+}
+@media (min-width: 900px) { .text .quote { margin-inline: -2rem; max-width: none; padding-inline: 2.5rem; } }
+
+/* фотографии авторов у цитат и сбоку от текста */
+.text .quote.has-face { display: grid; grid-template-columns: minmax(0, 1fr) 96px; column-gap: 1.4rem; align-items: start; }
+.text .quote.has-face p, .text .quote.has-face cite { grid-column: 1; }
+.text .quote .qface {
+  grid-column: 2; grid-row: 1 / span 2; width: 96px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; display: block; rotate: 2.5deg;
+  filter: grayscale(1) contrast(1.08);
+  box-shadow: 0 0 0 3px var(--note-bg), 0 0 0 4px var(--note-fg);
+}
+.side {
+  float: right; width: 128px; margin: .35rem 0 1rem 1.25rem; padding: 6px 6px 0; rotate: 2deg; position: relative;
+  background: #f4f3ee; color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.2), 0 10px 20px -10px rgba(0,0,0,.45);
+}
+.side::before { content: ""; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; translate: -50% 0; rotate: -3deg; background: rgba(150,148,140,.6); }
+.side img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); }
+.side figcaption { font-family: var(--f-hand); font-size: 1.2rem; line-height: 1.1; padding: .3rem .15rem .45rem; }
+.photo.square { max-width: 26rem; margin-inline: auto; }
+@media (min-width: 1000px) { .side { margin-right: -9rem; } }
+@media (max-width: 560px) {
+  .text .quote.has-face { grid-template-columns: minmax(0, 1fr) 68px; column-gap: 1rem; }
+  .text .quote .qface { width: 68px; }
+}
+
+/* оглавление: карточки-кнопки глав */
+.chapters { padding-block: clamp(56px, 8vw, 100px); }
+.chead { margin-bottom: clamp(32px, 5vw, 56px); }
+.chapters h2 { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.4rem, 8vw, 4.8rem); line-height: 1; margin: 0 0 .6rem; }
+.chapters .hint { font-family: var(--f-mono); font-size: .82rem; color: var(--soft); margin: 0; }
+.chgrid { --gap: clamp(1.4rem, 3vw, 2.2rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); padding-top: 14px; }
+.chcard {
+  position: relative; display: flex; flex-direction: column; flex: 0 0 calc((100% - 2 * var(--gap)) / 3); min-width: 0;
+  background: var(--ink); color: var(--paper); text-decoration: none; padding: 10px 10px 0;
+  box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 16px 28px -12px rgba(0,0,0,.5);
+  transition: translate .25s ease, rotate .25s ease, box-shadow .25s ease;
+}
+.chcard:nth-child(odd) { rotate: -1.1deg; }
+.chcard:nth-child(even) { rotate: .9deg; }
+.chcard::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; translate: -50% 0; rotate: -3deg; background: rgba(150,148,140,.65); z-index: 2; }
+.chcard:hover, .chcard:focus-visible { translate: 0 -6px; rotate: 0deg; outline: none; box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 24px 34px -14px rgba(0,0,0,.6); }
+.chcard:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
+.chcard .pic { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
+.chcard .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.15) brightness(.78); transition: filter .35s ease, scale .6s ease; }
+.chcard:hover .pic img, .chcard:focus-visible .pic img { filter: grayscale(1) contrast(1.1) brightness(1); scale: 1.05; }
+.chcard .no { position: absolute; left: 0; top: 0; z-index: 2; background: var(--paper); color: var(--ink); font-family: var(--f-mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; padding: .3rem .65rem; }
+.chcard .poster { display: grid; align-content: center; justify-items: start; padding: 0 1.1rem 14px; background: var(--paper-2); color: var(--ink); }
+.chcard .poster.p4 { background: #1d1d1d; color: var(--paper); --stroke: var(--paper); }
+.chcard .poster.p5 { background: #8d8d89; color: var(--ink); }
+.chcard .poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--grain); }
+.chcard .poster .big { position: relative; z-index: 1; font-family: var(--f-display); font-weight: 700; line-height: .88; letter-spacing: -.02em; font-size: clamp(3.4rem, 7.4vw, 5.4rem); }
+.chcard .poster .big.out { color: transparent; -webkit-text-stroke: 2px var(--stroke, var(--ink)); }
+.chcard .poster .wire { position: absolute; left: 0; right: 0; bottom: 8px; color: inherit; opacity: .85; }
+.chcard .meta { display: block; padding: 1rem .35rem 1.1rem; }
+.chcard .ttl { display: block; font-family: var(--f-display); font-weight: 600; text-transform: uppercase; font-size: 1.55rem; line-height: 1.08; letter-spacing: .02em; text-wrap: balance; }
+.chcard .yrs { display: block; margin-top: .55rem; font-family: var(--f-mono); font-size: .78rem; line-height: 1.45; color: #a9a9a4; }
+.chcard .go { display: flex; justify-content: space-between; align-items: center; margin-top: auto; border-top: 1px solid #3a3a3a; padding: .7rem .35rem .8rem; font-family: var(--f-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.chcard .go b { font-weight: 500; transition: translate .2s ease; }
+.chcard:hover .go b, .chcard:focus-visible .go b { translate: 6px 0; }
+.chcard.read .gl::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .6em; background: var(--red); border-radius: 50%; }
+@media (max-width: 900px) { .chcard { flex-basis: calc((100% - var(--gap)) / 2); } }
+@media (max-width: 560px) { .chcard { flex-basis: 100%; } .chcard .ttl { font-size: 1.4rem; } }
+
+/* окно главы */
+html { scrollbar-gutter: stable; }
+html.modal-open { overflow: hidden; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; top: 96px; z-index: 15; display: flex; justify-content: center; padding-top: 30px;
+  visibility: hidden; opacity: 0; transition: opacity .28s ease, visibility 0s linear .28s;
+}
+.sheet.open { visibility: visible; opacity: 1; transition: opacity .28s ease; }
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.8); }
+.panel {
+  position: relative; width: min(100%, 62rem); height: 100%; display: flex; flex-direction: column; outline: none;
+  background: var(--bg); color: var(--fg); translate: 0 28px; transition: translate .38s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 0 70px rgba(0,0,0,.65);
+}
+.sheet.open .panel { translate: 0 0; }
+.panel::before { content: ""; position: absolute; left: 0; right: 0; top: -27px; height: 28px; background: var(--bg); clip-path: var(--tear); pointer-events: none; }
+.sheet-bar { flex: none; display: flex; align-items: center; gap: .75rem; padding-block: .5rem; border-bottom: 1px solid var(--line); }
+.sheet-bar .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--f-mono); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.sbtn { flex: none; min-height: 40px; padding: .4rem .85rem; border: 2px solid var(--fg); background: transparent; color: var(--fg); font-family: var(--f-mono); font-size: .78rem; letter-spacing: .06em; cursor: pointer; }
+.sbtn:hover, .sbtn:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.sheet .band { padding-top: clamp(32px, 6vw, 64px); }
+.sheet .text { padding-bottom: clamp(32px, 5vw, 48px); }
+.chnav { padding-bottom: clamp(40px, 7vw, 80px); }
+.chnav-in { max-width: 40rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1rem; }
+.chlink { flex: 1 1 15rem; min-width: 0; display: flex; flex-direction: column; gap: .35rem; padding: .9rem 1rem; border: 2px solid var(--fg); color: var(--fg); text-decoration: none; }
+.chlink.next { text-align: right; }
+.chlink .k { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.chlink .t { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; font-size: 1.3rem; line-height: 1.12; letter-spacing: .02em; }
+.chlink:hover, .chlink:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+@media (min-width: 1000px) {
+  .sheet .side { margin-right: -7rem; }
+  .sheet .photo { margin-inline: -3rem; }
+}
+@media (max-width: 700px) {
+  .sheet { padding-top: 0; }
+  .panel { width: 100%; }
+}
+
+/* На телефонах закрепляем шапку вместе со шкалой прогресса.
+   Компенсируем её высоту в потоке, чтобы контент не прыгал;
+   при открытии главы шапка по-прежнему скрывается ниже по CSS. */
+@media (max-width: 760px) {
+  .top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+  body { padding-top: 95px; }
+}
+.wirebar .fill { transition: clip-path .35s ease; }
+.barb[hidden] { display: none; }
+button.barb { background: none; border: 0; padding: 0; margin: 0; font: inherit; cursor: pointer; }
+.sheet .text { min-height: 85vh; }
+@media (prefers-reduced-motion: reduce) {
+  .wirebar .fill, .panel, .sheet, .chcard, .chcard .pic img { transition: none; }
+}
+
+/* кассеты и полка коллекции */
+.collection-section { padding-block: clamp(52px, 8vw, 96px); }
+.collection-section .wrap { position: relative; }
+.collection-section > .wrap > .wire { margin-bottom: clamp(36px, 6vw, 64px); }
+.collection-section > .wrap > .wire.bottom { margin-top: clamp(36px, 6vw, 64px); }
+.shelf { position: relative; width: 100%; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3.25rem); border: 1px solid var(--line); border-top: 3px solid var(--red); background: var(--bg); box-shadow: 8px 8px 0 color-mix(in srgb, var(--ink) 13%, transparent); }
+.shelf::before { content: "АРХИВ ЗВУКА / 05"; position: absolute; top: -1.05rem; left: clamp(1.5rem, 4vw, 3.25rem); padding: .2rem .55rem; background: var(--bg); color: var(--red); border: 1px solid var(--red); font: .64rem var(--f-mono); letter-spacing: .14em; }
+.shead { max-width: 48rem; margin: 0 auto; text-align: center; }
+.shead h3 { letter-spacing: .045em; }
+.shead h3 span { display: block; margin: .8rem 0 0; font-size: .68rem; letter-spacing: .22em; }
+.shead .hint { margin-inline: auto; }
+.shelf-grid { justify-content: center; gap: 2rem 1.7rem; margin-top: 2.5rem; padding: 1rem 0 24px; border-bottom-width: 10px; }
+.shelf-players { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem 1.25rem; margin-top: 2rem; align-items: stretch; }
+.shelf-players:empty { display: none; }
+.shelf-players .tape { width: 100%; min-width: 0; max-width: none; min-height: 210px; margin: 0; padding: 0; display: block; }
+.shelf-players .tape .tt { font-size: 1.2rem; }
+.shelf-players .tape .d { font-size: .85rem; margin-bottom: .7rem; }
+.shelf-players .tape .cass-box { display: none; }
+/* Плеер коллекции: самодельная дека из аппаратной стойки */
+.shelf-players .tape {
+  position: relative; overflow: hidden; display: block;
+  padding: 0 1.15rem 1.15rem; border: 1px solid #55534d; border-top: 4px solid #292929;
+  border-radius: 3px; background: linear-gradient(145deg, #292a27, #171816 72%);
+  color: #e8e2d5; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 18px rgba(0,0,0,.22);
+}
+.shelf-players .tape::before { content: none; }
+.shelf-players .deck-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.35rem .8rem; margin:0 -1.15rem 1rem; padding:.62rem 1.15rem; border-bottom:1px solid rgba(220,215,200,.28); color:#d2cbbb; font: .62rem var(--f-mono); letter-spacing:.1em; text-transform:uppercase; }
+.shelf-players .deck-album { color:#f0e9dc; text-align:right; letter-spacing:.06em; }
+.shelf-players .tape .cass-box { display:none; }
+.shelf-players .tape .info { padding-top: 0; }
+.shelf-players .tape .k { color: #aaa496; font-size: .62rem; }
+.shelf-players .tape .tt { color: #f0e9dc; font-family: var(--f-display); letter-spacing: .045em; }
+.shelf-players .tape .d { color: #b8b1a4; }
+.shelf-players .tape .row { gap: .8rem; }
+.shelf-players .tape .tbtn { min-height: 38px; padding: .45rem .8rem; border: 1px solid #b8b1a4; border-radius: 2px; background: linear-gradient(#ded8c9, #aaa393); color: #171816; font-weight: 700; box-shadow: 0 2px 0 #080908; }
+.shelf-players .tape .tbtn:hover, .shelf-players .tape .tbtn:focus-visible { background: #f0e9dc; color: #111; }
+.shelf-players .tape .ttime { color: #d8d0c0; padding: .35rem .55rem; border: 1px solid #55534d; background: #090a09; }
+.shelf-players .tape .prog { height: 22px; margin-top: .85rem; padding: 3px; border: 1px solid #5b5a52; background: #090a09; }
+.shelf-players .tape .prog .t { background: #4b4a42; }
+.shelf-players .tape .prog .f { background: #b3261e; }
+.shelf-players .tape .msg { color: #aaa496; }
+.shelf-players .tape.playing::after { content: "● REC / PLAY"; position: absolute; left: 1.35rem; bottom: .45rem; color: #d04a3e; font: .56rem var(--f-mono); letter-spacing: .13em; }
+.shelf-players .tape:not(.playing)::after { content: "● STOP"; position: absolute; left: 1.35rem; bottom: .45rem; color: #8f8a7f; font: .56rem var(--f-mono); letter-spacing: .13em; }
+.shelf-players .tape .msg { margin-bottom: .55rem; }
+
+@media (max-width: 520px) { .shelf-players .tape .tt { font-size: 1rem; } .shelf-players .deck-head { align-items:flex-start; flex-direction:column; } .shelf-players .deck-album { text-align:left; } }
+
+/* Индивидуальное оформление плееров по дизайну соответствующих кассет */
+.shelf-players .tape { border-radius: 5px; transition: border-color .2s, background .2s; }
+.shelf-players .tape::before { content: none; }
+.shelf-players .tape .info { min-width: 0; padding:0; }
+.shelf-players .tape .tbtn { font: 700 .78rem var(--f-mono); letter-spacing: .04em; }
+.shelf-players .tape .prog { position: relative; border-radius: 2px; }
+.shelf-players .tape .prog .seek-in { accent-color: currentColor; }
+/* «Шизанувшийся рокер»: чёрная кассета, красная маркировка, самиздатная грубая фактура */
+.shelf-players .tape-theme-rocker {
+  border: 2px solid #5b514b; border-top: 5px solid #b3261e;
+  background: repeating-linear-gradient( -3deg, #171514 0, #171514 7px, #1e1918 8px, #1e1918 9px );
+  color: #f0e9dc; box-shadow: inset 0 0 0 1px #080808, 0 8px 18px rgba(0,0,0,.25);
+}
+.shelf-players .tape-theme-rocker::before { color: #d04a3e; }
+.shelf-players .tape-theme-rocker .info { border-left: 2px solid #b3261e; padding-left: 1rem; }
+.shelf-players .tape-theme-rocker .k { color: #d04a3e; }
+.shelf-players .tape-theme-rocker .tt { color: #f5eee3; text-transform: uppercase; }
+.shelf-players .tape-theme-rocker .d, .shelf-players .tape-theme-rocker .msg { color: #c3b9ae; }
+.shelf-players .tape-theme-rocker .tbtn { background: #b3261e; border: 1px solid #e05b4e; color: #fff4e9; box-shadow: 0 3px 0 #4a100d; }
+.shelf-players .tape-theme-rocker .tbtn:hover { background: #d13a2e; }
+.shelf-players .tape-theme-rocker .ttime, .shelf-players .tape-theme-rocker .prog { background: #090808; border-color: #70403a; color: #f0e9dc; }
+.shelf-players .tape-theme-rocker .prog .f { background: #b3261e; }
+.shelf-players .tape-theme-rocker.playing { border-top-color: #ef4a3b; }
+/* «Всё идёт по плану»: оливковый корпус, бумажная этикетка, строгая сетка и типографика */
+.shelf-players .tape-theme-plan {
+  border: 2px solid #737a68; border-top: 5px solid #a9ad9d; border-radius: 2px;
+  background: linear-gradient(135deg, #68745f, #46513f 72%);
+  color: #151713; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 8px 18px rgba(0,0,0,.22);
+}
+.shelf-players .tape-theme-plan::before { content: none; }
+.shelf-players .tape-theme-plan .info { padding: .85rem; border: 1px solid #c9c9bb; background-color: #ecebe6; background-image: linear-gradient(rgba(92,99,82,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(92,99,82,.10) 1px, transparent 1px); background-size: 12px 12px; }
+.shelf-players .tape-theme-plan .k { color: #555e4b; }
+.shelf-players .tape-theme-plan .tt { color: #171914; text-transform: uppercase; }
+.shelf-players .tape-theme-plan .d, .shelf-players .tape-theme-plan .msg { color: #414638; }
+.shelf-players .tape-theme-plan .tbtn { background: linear-gradient(#f4f2e9, #c9c9bb); border: 1px solid #4d5545; color: #171914; box-shadow: 0 3px 0 #343b30; }
+.shelf-players .tape-theme-plan .tbtn:hover { background: #fffef6; }
+.shelf-players .tape-theme-plan .ttime, .shelf-players .tape-theme-plan .prog { background: #22271f; border-color: #818a75; color: #f0efe5; }
+.shelf-players .tape-theme-plan .prog .f { background: #b3261e; }
+.shelf-players .tape-theme-plan.playing { border-top-color: #d5d7c9; }
+.shelf-players .tape-theme-plan.playing::after { color: #f1ede2; }
+@media (max-width: 520px) { .shelf-players .tape .info { padding-left: .6rem; } .shelf-players .tape-theme-plan .info { padding: .6rem; } }
+
+/* «Про дурачка»: горчично-жёлтая кассета и наивная графика */
+.shelf-players .tape-theme-fool { border: 2px solid #8a7027; border-top: 5px solid #c9a43a; background: linear-gradient(135deg,#d4b34c,#9f812b); color:#211d12; }
+.shelf-players .tape-theme-fool::before { content:none; }
+.shelf-players .tape-theme-fool .info { padding:.85rem; border:1px solid #8b742f; background:#f1e7c8; }
+.shelf-players .tape-theme-fool .k { color:#79601d; }
+.shelf-players .tape-theme-fool .tt { color:#1a1a1a; }
+.shelf-players .tape-theme-fool .d,.shelf-players .tape-theme-fool .msg { color:#514526; }
+.shelf-players .tape-theme-fool .tbtn { background:#1a1a1a; color:#f1e7c8; border:1px solid #4d4327; box-shadow:0 3px 0 #51401b; }
+.shelf-players .tape-theme-fool .ttime,.shelf-players .tape-theme-fool .prog { background:#292416; border-color:#8b742f; color:#f1e7c8; }
+.shelf-players .tape-theme-fool .prog .f { background:#b3261e; }
+/* «У войны не женское лицо»: холодный графит, архивная бумага и красные отметки */
+.shelf-players .tape-theme-state { border:2px solid #555b64; border-top:5px solid #b3261e; background:linear-gradient(135deg,#454b54,#292e35); color:#eee9dc; }
+.shelf-players .tape-theme-state::before { content:none; }
+.shelf-players .tape-theme-state .info { padding:.85rem; border:1px solid #88877f; background:#d6d3c8; }
+.shelf-players .tape-theme-state .k { color:#6c3030; }
+.shelf-players .tape-theme-state .tt { color:#1b1b1b; }
+.shelf-players .tape-theme-state .d,.shelf-players .tape-theme-state .msg { color:#393a3b; }
+.shelf-players .tape-theme-state .tbtn { background:#b3261e; color:#fff4e9; border:1px solid #d65a50; box-shadow:0 3px 0 #55130f; }
+.shelf-players .tape-theme-state .ttime,.shelf-players .tape-theme-state .prog { background:#20242a; border-color:#85827a; color:#eee9dc; }
+.shelf-players .tape-theme-state .prog .f { background:#b3261e; }
+/* «Слава психонавтам»: космический фиолетовый корпус и лиловые метки */
+.shelf-players .tape-theme-love { border:2px solid #6a5a90; border-top:5px solid #c8b8ea; background:radial-gradient(circle at 80% 15%,#49365f,#1c1428 68%); color:#f4efe6; }
+.shelf-players .tape-theme-love::before { content:none; }
+.shelf-players .tape-theme-love .info { padding:.85rem; border:1px solid #8d7fc0; background:#21182f; }
+.shelf-players .tape-theme-love .k { color:#c8b8ea; }
+.shelf-players .tape-theme-love .tt { color:#f4efe6; }
+.shelf-players .tape-theme-love .d,.shelf-players .tape-theme-love .msg { color:#d0c6e1; }
+.shelf-players .tape-theme-love .tbtn { background:#c8b8ea; color:#21182f; border:1px solid #e5dcf5; box-shadow:0 3px 0 #55466f; }
+.shelf-players .tape-theme-love .ttime,.shelf-players .tape-theme-love .prog { background:#100b18; border-color:#6a5a90; color:#f4efe6; }
+.shelf-players .tape-theme-love .prog .f { background:#c8b8ea; }
+
+.shelf-players .tape-locked { display: inline-flex; align-items: center; min-height: 38px; padding: .45rem .8rem; border: 1px dashed currentColor; font: 700 .7rem var(--f-mono); letter-spacing: .08em; opacity: .72; }
+.shelf-players .tape.shelf-player:not(.done) .cass-box { display:none; }
+.shelf-players .tape.shelf-player:not(.done) .msg { font-style: italic; }
+
+@media (max-width: 640px) { .shelf { padding: 1.5rem 1rem; } .shelf-grid { justify-content: space-around; gap: 1.3rem .8rem; } .nav { justify-content: flex-start; } }
+.shead h3 { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1; margin: 0 0 .6rem; }
+.shead h3 span { font-family: var(--f-mono); font-weight: 400; font-size: .8rem; letter-spacing: .14em; color: var(--soft); margin-left: .6rem; vertical-align: middle; }
+.shead .hint { font-family: var(--f-mono); font-size: .82rem; color: var(--soft); margin: 0; max-width: 44rem; line-height: 1.55; }
+.shelf-grid { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.6rem 1.3rem; margin-top: 2rem; padding: 0 0 22px; border-bottom: 8px solid var(--ink); box-shadow: 0 10px 16px -12px rgba(0,0,0,.5); }
+.slot { flex: 1 1 calc(20% - 1.3rem); min-width: 150px; max-width: 220px; margin-inline: auto; display: block; color: var(--fg); text-decoration: none; }
+.slot:nth-child(odd) { rotate: -1.4deg; }
+.slot:nth-child(even) { rotate: 1.2deg; }
+.slot svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 10px rgba(0,0,0,.35)); transition: translate .25s ease; }
+.slot.got:hover svg, .slot.got:focus-visible svg { translate: 0 -6px; }
+.slot.got:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.slot .cap { display: block; margin-top: .55rem; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .06em; line-height: 1.35; color: var(--soft); }
+.slot.empty .ph { aspect-ratio: 320 / 200; display: grid; place-items: center; border: 2px dashed var(--soft); color: var(--soft); font-family: var(--f-mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; }
+.slot.new { animation: drop .9s cubic-bezier(.3,1.5,.5,1); }
+@keyframes drop { 0% { translate: 0 -50px; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+
+.tape { max-width: 40rem; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; padding-top: 1.8rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+.tape .cass-box { position: relative; rotate: -2deg; filter: drop-shadow(0 12px 12px rgba(0,0,0,.4)); }
+.tape .cass-box svg { display: block; width: 100%; height: auto; }
+.tape.playing .reel { animation-play-state: running; }
+.tape .info { min-width: 0; }
+.tape .k { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin: 0 0 .4rem; }
+.text .tape p::first-letter { float: none; background: none; color: inherit; font: inherit; padding: 0; margin: 0; }
+.tape .tt { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; font-size: 1.55rem; line-height: 1.1; letter-spacing: .02em; margin: 0 0 .5rem; }
+.tape .d { font-size: .95rem; line-height: 1.5; margin: 0 0 1rem; color: var(--soft); }
+.tape .row { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+.tbtn { min-height: 44px; padding: .5rem 1rem; border: 2px solid var(--fg); background: var(--fg); color: var(--bg); font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.tbtn.alt { background: transparent; color: var(--fg); }
+.tbtn:hover, .tbtn:focus-visible { background: transparent; color: var(--fg); outline: none; }
+.tbtn.alt:hover, .tbtn.alt:focus-visible { background: var(--fg); color: var(--bg); }
+.tbtn[hidden] { display: none; }
+.ttime { font-family: var(--f-mono); font-size: .78rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.tape .prog { position: relative; height: 28px; margin-top: .9rem; }
+.tape .prog .t, .tape .prog .f { position: absolute; inset: 0; -webkit-mask: var(--wave) repeat-x 0 0 / 160px 28px; mask: var(--wave) repeat-x 0 0 / 160px 28px; }
+.tape .prog .t { background: var(--line); }
+.tape .prog .f { background: var(--fg); clip-path: inset(0 100% 0 0); }
+.tape .prog { cursor: pointer; }
+.tape .seek-in { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.tape .prog:focus-within { outline: 2px solid var(--red); outline-offset: 3px; }
+.tape.done.playing .cass-box { opacity: 1; filter: drop-shadow(0 12px 12px rgba(0,0,0,.4)); }
+.tape.done.playing .cass-box::after { display: none; }
+.tape .msg { font-family: var(--f-mono); font-size: .76rem; line-height: 1.5; color: var(--soft); margin: .8rem 0 0; }
+.tape .msg:empty { display: none; }
+.tape .msg a { color: var(--fg); }
+.tape.done .cass-box { opacity: .5; filter: grayscale(.5) drop-shadow(0 8px 8px rgba(0,0,0,.3)); }
+.tape.done .cass-box::after { content: "В коллекции"; position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -8deg; white-space: nowrap; border: 3px solid var(--red); background: var(--bg); color: var(--red); font-family: var(--f-mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; padding: .3rem .7rem; }
+.tape.flying .cass-box { animation: fly .95s cubic-bezier(.5,0,.85,.45) forwards; }
+@keyframes fly { 0% { translate: 0 0; scale: 1; rotate: -2deg; opacity: 1; } 55% { opacity: 1; } 100% { translate: 0 -75vh; scale: .22; rotate: 14deg; opacity: 0; } }
+.toast { position: absolute; left: 50%; bottom: 18px; z-index: 5; width: max-content; max-width: calc(100% - 32px); translate: -50% 24px; opacity: 0; pointer-events: none; background: var(--fg); color: var(--bg); padding: .75rem 1.1rem; font-family: var(--f-mono); font-size: .8rem; line-height: 1.45; transition: opacity .3s ease, translate .3s ease; }
+.toast.show { opacity: 1; translate: -50% 0; }
+@media (max-width: 640px) {
+  .tape { grid-template-columns: minmax(0, 1fr); }
+  .tape .cass-box { max-width: 290px; margin-inline: auto; }
+  .slot { flex: 0 0 calc(50% - .65rem); max-width: none; min-width: 0; margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tape.flying .cass-box, .slot.new { animation: none; } .toast { transition: none; } }
+
+/* финальная цитата */
+/* финальная строка — как последняя машинописная строка на листе самиздата */
+.epitaph { position: relative; overflow: hidden; padding: clamp(3rem, 7vw, 5.5rem) 1.25rem; text-align: center; background: var(--ink); color: var(--paper); }
+.epitaph::before, .epitaph::after {
+  content: ""; display: block; width: min(100%, 68rem); height: 28px; margin-inline: auto;
+  background: var(--paper); -webkit-mask: var(--wire) repeat-x center / 160px 28px;
+  mask: var(--wire) repeat-x center / 160px 28px; opacity: .72;
+}
+.epitaph::before { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.epitaph::after { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+.epitaph blockquote { position: relative; z-index: 1; max-width: 54rem; margin: 0 auto; font-family: var(--f-display); font-size: clamp(1.9rem, 5.2vw, 4.5rem); font-weight: 600; line-height: 1.08; letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; }
+.epitaph blockquote::before { content: ""; }
+.epitaph .epitaph-mark { display: none; }
+@media (prefers-reduced-motion: reduce) { .epitaph * { scroll-behavior: auto; } }
+
+/* финал и источники */
+.finale { padding-block: clamp(64px, 10vw, 120px) clamp(40px, 6vw, 72px); }
+.finale .pull { margin-top: 0; }
+.sources { padding-block: clamp(56px, 8vw, 88px) clamp(32px, 5vw, 56px); }
+.sources h2 { font-family: var(--f-display); text-transform: uppercase; font-size: 1.7rem; margin: 0 0 1rem; letter-spacing: .06em; }
+.sources ol { margin: 0; padding-left: 1.4rem; max-width: 46rem; color: var(--soft); font-size: 1rem; }
+.sources li { margin-bottom: .5rem; }
+.foot { background: var(--ink); color: var(--grey); padding-block: 28px; font-family: var(--f-mono); font-size: .78rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
+
+.text a.ext { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.text a.ext:hover, .text a.ext:focus-visible { background: var(--fg); color: var(--bg); outline: none; text-decoration: none; }
+.text em { font-style: italic; }
+/* структура по файлу автора */
+.band .ghost { text-transform: uppercase; }
+.band h2.long { font-size: clamp(2rem, 6.4vw, 4.2rem); max-width: 18ch; line-height: 1.02; }
+.stages { list-style: none; margin: 2rem 0; padding: 0; border-bottom: 1px solid var(--line); }
+.stages li { border-top: 1px solid var(--line); }
+.stages a {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: .75rem; align-items: baseline;
+  padding: .9rem .25rem; color: var(--fg); text-decoration: none;
+}
+.stages a:hover, .stages a:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+.stages .n { font-family: var(--f-display); font-weight: 700; font-size: 2.3rem; line-height: 1; grid-row: span 2; }
+.stages .t { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; font-size: 1.35rem; line-height: 1.15; letter-spacing: .02em; }
+.stages .d { font-family: var(--f-mono); font-size: .82rem; opacity: .75; }
+
+@media (max-width: 560px) {
+  body { font-size: 1.05rem; }
+  .brand { display: none; }
+  .hero h1 { text-shadow: 4px 3px 0 #3b3b3b; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .band .ghost { will-change: auto; }
+}
+
+
+/* мобильная компоновка: ширина экрана и полноэкранное чтение главы */
+@media (max-width: 700px) {
+  html, body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  body { margin: 0; overflow-x: clip; }
+  main, .top, .sec {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .gutter {
+    width: 100%;
+    max-width: 100%;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
+  }
+  .chgrid { width: 100%; min-width: 0; }
+  .chcard { min-width: 0; max-width: 100%; }
+  .band h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Открытая глава занимает весь экран, а основная шапка скрывается. */
+  .sheet {
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 27px 0 0;
+    z-index: 50;
+    box-sizing: border-box;
+  }
+  .panel {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    box-shadow: none;
+  }
+  html.modal-open,
+  html.modal-open body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  html.modal-open .top {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .sheet-bar {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .sheet .band,
+  .sheet .text {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+  </filter>
+</svg>
+
+<header class="top gutter">
+  <div class="wrap">
+    <a class="brand" href="#top">Летов</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#c1">Введение</a>
+      <a href="#c2">Ремарка</a>
+      <a href="#chapters">Главы</a>
+      <a class="collection-link" href="#shelf">Коллекция</a>
+      <a href="#c6">Итоги</a>
+    </nav>
+  </div>
+  <div class="wrap wirebar gutter" id="wirebar">
+    <div class="track" aria-hidden="true"></div>
+    <div class="fill" id="fill" aria-hidden="true"></div>
+    <a class="barb" href="#chapter-1" data-ch="1" aria-label="Этап I, 1982"><span class="x"></span><span class="yr">1982</span></a>
+    <a class="barb" href="#chapter-2" data-ch="2" aria-label="Этап II, 1984"><span class="x"></span><span class="yr">1984</span></a>
+    <a class="barb" href="#chapter-3" data-ch="3" aria-label="Этап III, 1990"><span class="x"></span><span class="yr">1990</span></a>
+    <a class="barb" href="#chapter-4" data-ch="4" aria-label="Этап IV, 1993"><span class="x"></span><span class="yr">1993</span></a>
+    <a class="barb" href="#chapter-5" data-ch="5" aria-label="Этап V, 1997"><span class="x"></span><span class="yr">1997</span></a>
+    <a class="barb" href="#c6" data-end="1" aria-label="Итоги, 2008"><span class="x"></span><span class="yr">2008</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="sec dark hero gutter">
+    <div class="hero-img" aria-hidden="true"></div>
+    <div class="ghost-year" id="heroGhost" aria-hidden="true">1964</div>
+    <div class="wrap">
+      <div class="wire" aria-hidden="true"></div>
+      <p class="eyebrow">Статья</p>
+      <h1 class="rough">Летов</h1>
+      <p class="sub">Поэт-авангардист?</p>
+      <div class="byline"><span>Автор: Сергей Иванов</span><span>Проектно-исследовательская работа</span></div>
+      <div class="wire bottom" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="sec light chapter" id="c1">
+    <div class="band gutter">
+      <div class="ghost" data-speed="0.22" aria-hidden="true">Введение</div>
+      <div class="wrap">
+        <p class="stamp">Введение</p>
+              </div>
+    </div>
+    <div class="text gutter">
+      <div class="col">
+        <p>Знаете, с творчеством Егора Летова я знаком давно: его песни часто звучали в моём доме, его слушали мои друзья и одноклассники. Около года назад я и сам пристрастился к «Гражданской обороне». За этот период песни Игоря (Егор — это всего лишь псевдоним), будь то его сольные работы, альбомы «Гражданской обороны» или «Коммунизма», успели войти в мою повседневную жизнь. В прошедшем году не было и дня, когда в моих наушниках не звучала хотя бы одна композиция Летова.</p>
+        <p>И ведь не я один такой. Сейчас трудно найти хотя бы одного жителя России, который ни разу не слышал композиций «Всё идёт по плану», «Всё как у людей», «Отряд не заметил потери бойца» или «Про дурачка». По состоянию на декабрь 2026 года на стриминговом сервисе «Яндекс Музыка» у различных проектов Егора Летова от 408 765 (группа «Коммунизм») до 2 499 708 (сольные работы) слушателей. И тут я задался вопросом: «Почему, казалось бы, простые песни, с на первый взгляд неглубоким сатирическим текстом, нарочито „грязной“ музыкой и вокалом, который периодически больше напоминает звериный вой, нежели человеческое пение, до сих пор настолько популярны?»</p>
+        <p>За ответом на этот вопрос я полез в интернет и обнаружил множество споров, посвящённых творчеству и образу Летова. Одни считают его «отличным музыкантом», «крутым поэтом», посвящают ему статьи и монографии, другие называют работы Егора «на 95% бредом и набором слов», а самого Летова, простите за выражение, «говнарём». Неоднозначны мнения коллег музыканта. Так, Юрий Шевчук, давая интервью в Перми, говорил, что «альбом Летова „Сто лет одиночества“ стоит у него на полке и он часто его переслушивает», в то время как часть панков Москвы называла Летова «попсой» и «псом».</p>
+        <p>Глядя на все эти споры и высказывания, я захотел выяснить, что же представляют собой работы Егора? Это бессмысленная тарабарщина и отборная матерщина или же качественная поэзия, поднимающая темы господства системы над человеком, смерти, войны, поиска себя и прочего, а все негативные оценки вызваны лишь эпатажным образом панка-маргинала, который Летов выстроил вокруг себя. А может, истина где-то посередине?</p>
+      </div>
+      <p class="pull rough"><span>Тарабарщина или качественная поэзия?</span></p>
+    </div>
+  </section>
+
+  <section class="sec dark chapter" id="c2">
+    <div class="band gutter">
+      <div class="ghost" data-speed="0.22" aria-hidden="true">Ремарка</div>
+      <div class="wrap">
+        <p class="stamp">Ремарка</p>
+        <h2 class="rough long">Небольшая ремарка перед основной частью</h2>
+      </div>
+    </div>
+    <div class="text gutter">
+      <div class="col">
+        <p>Перед тем как перейти непосредственно к разбору, я хочу сделать оговорку. <em>Исследованию подвергнутся только стихи Летова, а также некоторая часть его биографии.</em> Это может вызвать у читателя несколько вопросов, на которые я сразу же отвечу.</p>
+        <p>Во-первых, под стихами я подразумеваю именно тексты песен. Почему так? Потому что сам Летов неоднократно называл себя в первую очередь поэтом, а потом уже музыкантом, композитором, панком и так далее. К тому же, в среде музыкантов текст песни часто называется стихом.</p>
+        <p>Во-вторых, почему только стихи и биография? Ответ прост: анализ всего образа Летова и музыкальной части его композиций требует колоссального количества времени, которое, к сожалению, ограничено.</p>
+        <p>Также следует сказать пару слов о периодизации. В статье <a class="ext" href="https://cyberleninka.ru/article/n/osnovnye-etapy-tvorchestva-egora-letova" target="_blank" rel="noopener">«Основные этапы творчества Егора Летова» А. С. Новицкой</a> были выделены основные этапы творчества Летова, которые для упрощения последующего анализа были взяты мной за основу с некоторой корректировкой дат и названий, придав им более выразительные названия:</p>
+        <ol class="stages">
+          <li><a href="#chapter-1"><span class="n">1</span><span class="t">Шизанувшийся рокер</span><span class="d">Группа «Посев», 1982–1984</span></a></li>
+          <li><a href="#chapter-2"><span class="n">2</span><span class="t">Всё идёт по плану</span><span class="d">«Гражданская оборона», 1984–1990</span></a></li>
+          <li><a href="#chapter-3"><span class="n">3</span><span class="t">Снаружи всех измерений</span><span class="d">1990–1993, дилогия «Детские песенки»</span></a></li>
+          <li><a href="#chapter-4"><span class="n">4</span><span class="t">Вижу, поднимается с колен моя Родина</span><span class="d">1993–1997 и возвращение «Гражданской обороны»</span></a></li>
+          <li><a href="#chapter-5"><span class="n">5</span><span class="t">Зачем снятся сны?</span><span class="d">1997–2008</span></a></li>
+        </ol>
+        <p>Всё необходимое было сказано, поэтому мы можем переходить к непосредственному разбору творчества и личности Егора Летова.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <section class="sec light chapters gutter" id="chapters">
+    <div class="wrap">
+      <div class="chead">
+        <p class="stamp">Главы</p>
+        <h2 class="rough">Пять этапов</h2>
+        <p class="hint">Нажмите на карточку, чтобы открыть главу</p>
+      </div>
+      <div class="chgrid">
+      <a class="chcard" href="#chapter-1" data-ch="1">
+        <span class="pic"><img src="posev.webp" alt="Участники группы «Посев»" loading="lazy"><span class="no">Этап 1</span></span>
+        <span class="meta"><span class="ttl">Шизанувшийся рокер</span><span class="yrs">Группа «Посев», 1982–1984</span></span>
+        <span class="go"><span class="gl">Читать</span><b aria-hidden="true">→</b></span>
+      </a>
+      <a class="chcard" href="#chapter-2" data-ch="2">
+        <span class="pic"><img src="go-band.webp" alt="Участники группы «Гражданская оборона»" loading="lazy"><span class="no">Этап 2</span></span>
+        <span class="meta"><span class="ttl">Всё идёт по плану</span><span class="yrs">«Гражданская оборона», 1984–1990</span></span>
+        <span class="go"><span class="gl">Читать</span><b aria-hidden="true">→</b></span>
+      </a>
+      <a class="chcard" href="#chapter-3" data-ch="3">
+        <span class="pic"><img src="ch3-photo.webp" alt="Три человека на тёплом жёлтом фоне, один из них держит на руках кошку" style="object-position:50% 40%" loading="lazy"><span class="no">Этап 3</span></span>
+        <span class="meta"><span class="ttl">Снаружи всех измерений</span><span class="yrs">1990–1993, дилогия «Детские песенки»</span></span>
+        <span class="go"><span class="gl">Читать</span><b aria-hidden="true">→</b></span>
+      </a>
+      <a class="chcard" href="#chapter-4" data-ch="4">
+        <span class="pic"><img src="ch4-photo.webp" alt="Чёрно-белая фотография трёх мужчин в тёмной одежде" style="object-position:50% 30%" loading="lazy"><span class="no">Этап 4</span></span>
+        <span class="meta"><span class="ttl">Вижу, поднимается с колен моя Родина</span><span class="yrs">1993–1997 и возвращение «Гражданской обороны»</span></span>
+        <span class="go"><span class="gl">Читать</span><b aria-hidden="true">→</b></span>
+      </a>
+      <a class="chcard" href="#chapter-5" data-ch="5">
+        <span class="pic"><img src="ch5-photo.webp" alt="Мужчина с длинными волосами сидит в кресле, на коленях у него три кошки" style="object-position:50% 28%" loading="lazy"><span class="no">Этап 5</span></span>
+        <span class="meta"><span class="ttl">Зачем снятся сны?</span><span class="yrs">1997–2008</span></span>
+        <span class="go"><span class="gl">Читать</span><b aria-hidden="true">→</b></span>
+      </a>
+      </div>
+    
+    </div>
+  </section>
+
+    <section class="sec light collection-section gutter" id="collection" aria-label="Коллекция кассет">
+    <div class="wrap">
+      <div class="wire" aria-hidden="true"></div>
+      <div class="shelf" id="shelf">
+        <div class="shead">
+          <h3>Коллекция <span>ГрОб Records</span></h3>
+          <p class="hint">Все пять плееров доступны с самого начала; кассеты появляются на полке после сбора в соответствующих главах. Собрано: <b id="shelfCount">0</b> из 5</p>
+        </div>
+        <div class="shelf-grid" id="shelfGrid"></div>
+        <div class="shelf-players" id="shelfPlayers" aria-label="Плееры записей коллекции">
+          <section class="tape tape-theme-rocker"><div class="deck-head"><span>ГрОб Records</span><span class="deck-album">Альбом: Всякие картинки</span></div><div class="info"><p class="k">СТОРОНА А · ДОРОЖКА 01</p><h3 class="tt">Шизанувшийся рокер</h3><p class="d">Ночь, ритуал и два «я» одного героя.</p><span class="tape-locked">◼ ОЖИДАЕТ СБОРА</span></div></section>
+          <section class="tape tape-theme-plan"><div class="deck-head"><span>ГрОб Records</span><span class="deck-album">Альбом: Всё идёт по плану</span></div><div class="info"><p class="k">СТОРОНА А · ДОРОЖКА 02</p><h3 class="tt">Всё идёт по плану</h3><p class="d">Четыре аккорда, сатира на плановую экономику и перестройку.</p><span class="tape-locked">◼ ОЖИДАЕТ СБОРА</span></div></section>
+          <section class="tape tape-theme-fool"><div class="deck-head"><span>ГрОб Records</span><span class="deck-album">Альбом: Прыг-скок</span></div><div class="info"><p class="k">СТОРОНА А · ДОРОЖКА 03</p><h3 class="tt">Про дурачка</h3><p class="d">Песня этапа 1990–1993.</p><span class="tape-locked">◼ ОЖИДАЕТ СБОРА</span></div></section>
+          <section class="tape tape-theme-state"><div class="deck-head"><span>ГрОб Records</span><span class="deck-album">Альбом: Невыносимая лёгкость бытия</span></div><div class="info"><p class="k">СТОРОНА А · ДОРОЖКА 04</p><h3 class="tt">У войны не женское лицо</h3><p class="d">Песня этапа 1993–1997.</p><span class="tape-locked">◼ ОЖИДАЕТ СБОРА</span></div></section>
+          <section class="tape tape-theme-love"><div class="deck-head"><span>ГрОб Records</span><span class="deck-album">Альбом: Зачем снятся сны?</span></div><div class="info"><p class="k">СТОРОНА А · ДОРОЖКА 05</p><h3 class="tt">Слава психонавтам</h3><p class="d">Песня этапа 1997–2008.</p><span class="tape-locked">◼ ОЖИДАЕТ СБОРА</span></div></section>
+        </div>
+      </div>
+      <div class="wire bottom" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="sec dark chapter" id="c6">
+    <div class="band gutter">
+      <div class="ghost" data-speed="0.22" aria-hidden="true">Итоги</div>
+      <div class="wrap">
+        <p class="stamp">Итоги</p>
+        <h2 class="rough">Итоги</h2>
+      </div>
+    </div>
+    <div class="text gutter">
+      <div class="col">
+        <p>За почти тридцать лет карьеры Егор Летов прошёл путь от остросоциальной сатиры времён «Посева» и ранней «Гражданской обороны» до метафизических размышлений, начало которым было положено в период «Прыг-скока», а окончательный переход произошёл в двухтысячных. При этом, несмотря на столь кардинальную смену тем, идиостиль Летова практически не изменялся.</p>
+        <p>На протяжении всего творчества основной формой поэтического текста оставался стих-верлибр — сознательный отказ от жёстких правил традиционной метрики. Ритм, темп и интонация задавались течением речи, паузами и смысловыми акцентами.</p>
+        <p>Основная черта — фрагментарность — присутствовала всегда. Практически любую песню можно разделить на условные части, каждая из которых несёт собственную смысловую нагрузку. Возьмём «Всё идёт по плану»: каждая строфа рисует свою картину, а вместе они складываются в целостный образ перестройки. Однако части могут и не согласовываться друг с другом, а порой даже вступать в конфронтацию — как в песне «Прыг-скок», где фрагменты по отдельности складываются в более или менее понятные образы, тогда как вместе представляют собой скорее психоделию, чем внятное произведение.</p>
+        <p>Ещё одна важная черта — абсурдность. Часто строчки Летова напоминают бессмысленный набор слов: «Нарядная Офелия текла через край / Змеиный мед, малиновый яд. / Резиновый трамвайчик, оцинкованный май / Просроченный билетик на повторный сеанс». Какая Офелия? Что за змеиный мёд и малиновый яд? Как май может быть оцинкованным, а трамвайчик — резиновым? Всё это логичные вопросы, на которые мы вряд ли получим ответ, но можно предположить, что весь этот набор слов нужен, чтобы создать причудливую сюрреалистическую картину. В песне «Иуда будет в раю» само название — уже оксюморон: как может Иуда, предавший Христа, попасть в рай? Да и сам текст звучит не менее абсурдно: «Под пьяным забором нетленной любви / В своём отраженье узнайте Махно / Поймали в мешок золотой огурец / Карманный фонарик плачевно погас / „Тах-тах, ты убит“ — прокричали вдогон / Ломая посуду диковинных фраз».</p>
+        <p>Своё место в работах Летова нашли и интерпретации самых разных произведений. Из советской классики: строка «Солдатами не рождаются — солдатами умирают» (песня «Солдатами не рождаются») обыгрывает заглавие второй части трилогии Константина Симонова «Живые и мёртвые», разворачивая его в негативную сторону; фраза «Отряд не заметил потери бойца» — отсылка к песне на стихи Михаила Светлова «Гренада»: если в оригинале отряд скорбел, то у Летова он продолжил путь, проигнорировав очередную смерть. Егор обращался и к европейской классике: песня «Бери шинель» заканчивается словами Like a Rolling Stone — одним из хитов Боба Дилана шестидесятых, а название «Невыносимая лёгкость бытия» отсылает к роману Милана Кундеры. Досталось и Библии: «…в начале было слово / все слова — враньё» (в оригинале — более вульгарный вариант) или «На седьмой день ему всё надоело» (там же).</p>
+        <p>Обсценная лексика и физиологическая тематика — тоже важный компонент работ Егора. Как показали поздние альбомы, он может обходиться и без неё, но раньше грубости усиливали эффект текстов, становились частью идентичности группы и, возможно, даже способствовали популярности рок-поэта.</p>
+        <p>У читателя, наверняка, остался вопрос: почему в заглавии Летов именуется поэтом-авангардистом? Всё просто: Егору и его творчеству присущи все черты авангардизма. Экспериментальность и антитрадиционализм? На месте: Летов активно протестовал против устоявшихся норм, отказавшись от привычных представлений о «правильности» музыкальных произведений. Программность? В его песнях открыто звучит несогласие с установившимся порядком. Эпатажность? Тут и говорить нечего. А главное — деформация реальности: она и вовсе одна из главных особенностей его работ, ярко проявившихся на поздних этапах. Так что Егора Летова вполне можно считать частью авангардного искусства, а может, и вовсе <a class="ext" href="https://falter-media.ru/lectures/tpost/l920hm6ur1-egor-letov-i-konets-russkogo-avangarda-k?ysclid=mxltzxiqyy148584000" target="_blank" rel="noopener">последним русским авангардистом</a>.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="epitaph" aria-label="Финальная цитата">
+    <blockquote>Когда я умер, не было никого, кто бы это опроверг</blockquote>
+    <span class="epitaph-mark" aria-hidden="true"></span>
+  </section>
+
+  <section class="sec dark sources gutter">
+    <div class="wrap">
+      <h2>Источники</h2>
+      <ol>
+        <li>Летов, Е. Я не верю в анархию : сборник публикаций : 18+ / Егор Летов. — Москва : Выргород, 2020. — 275, [4] с. ; 21 см. — ISBN 978-5-905623-14-1.</li>
+        <li>Летов, Егор Фёдорович. Всё, что не анархия : сборник публикаций / Егор Летов. — Москва : Выргород, 2022. — 559 с. : портр. — ISBN 978-5-905623-26-4.</li>
+        <li>Щербакова-Калинина Анна Алексеевна. Фрагмент как форма выражения идиостиля Е. Летова // Русская рок-поэзия: текст и контекст. 2025. № 25.</li>
+        <li>Новицкая А. С. <a class="ext" href="https://cyberleninka.ru/article/n/osnovnye-etapy-tvorchestva-egora-letova" target="_blank" rel="noopener" style="color:inherit">Основные этапы творчества Егора Летова</a> // Русская рок-поэзия: текст и контекст. 2013. № 14.</li>
+        <li>Сянлин Чжу. Внеличный субъект в рок-поэзии Егора Летова // Новый филологический вестник. 2026. № 1 (76).</li>
+        <li>Семеляк, Максим Анатольевич. Значит, ураган. Егор Летов: опыт лирического исследования / Максим Семеляк. — Москва : Individuum, 2021. — 256 с. : ил. — 18+. — ISBN 978-5-6046119-2-0.</li>
+        <li>Ступников Денис Олегович. Через лёд под ногами майора к русской весне (генезис пяти заветных символов «Гражданской обороны» и «Красных звёзд»).</li>
+        <li>Любарский Руслан Васильевич. Концепции Карлоса Кастанеды как элементы художественного мира Егора Летова (группа «Гражданская оборона») // Ученые записки ОГУ. 2024. № 2 (103).</li>
+        <li>Авилова Елена Равильевна. Мортальные концепты в творчестве Е. Летова // Вестник КГУ. 2012. № 3.</li>
+        <li>Авилова Елена Равильевна. Панк-субкультура: идеология абсурда // Russian Journal of Education and Psychology. 2013. № 5 (25).</li>
+        <li>Черняков Алексей Николаевич. Три «дурачка»: об одном летовском образе в перспективе русского рэпа // Русская рок-поэзия: текст и контекст. 2018. № 18.</li>
+        <li>Яковлев Н. Н. ЦРУ против СССР. — М. : Молодая гвардия, 1979. — С. 104.</li>
+        <li>Шостак Геннадий Владимирович. Егор Летов и советская песня: цитаты, отсылки, реминисценции // Русская рок-поэзия: текст и контекст. 2022. № 22.</li>
+        <li>Щербакова-Калинина Анна Алексеевна, Милованова Мария Станиславовна. Неопределённо-личные предложения в творчестве Егора Летова // Русская рок-поэзия: текст и контекст. 2024. № 24.</li>
+        <li>Горбачёв, А. В. Он увидел солнце. Егор Летов и его время / А. В. Горбачёв. — Москва : Выргород, 2025. — 439, [1] с. : ил. — Библиогр.: с. 397–439. — ISBN 978-5-905623-51-6.</li>
+        <li>Летов, Егор. «Фейерверк. Прямая речь. Интервью. Монологи. 2005–2008» / Егор Летов ; комментарии Натальи Чумаковой. — Москва : АСТ, 2026. — 384 с. — (Серия «Герои эпохи: биографии»). — ISBN 978-5-17-182358-0.</li>
+        <li>Кушнир А. 100 магнитоальбомов советского рока. Избранные страницы истории отечественного рока. 1977–1991: 15 лет подпольной звукозаписи. — М. : АГРАФ, КРАФТ+, 2003. — 400 с. : ил.</li>
+        <li>URL: <a class="ext" href="https://grob-hroniki.org/article/2008/art_2008-02-27e.html" target="_blank" rel="noopener" style="color:inherit">https://grob-hroniki.org/article/2008/art_2008-02-27e.html</a> (дата обращения: 08.12.2026).</li>
+        <li>URL: <a class="ext" href="https://www.msk.kp.ru/daily/24052/104359/" target="_blank" rel="noopener" style="color:inherit">https://www.msk.kp.ru/daily/24052/104359/</a> (дата обращения: 08.12.2026).</li>
+        <li>URL: <a class="ext" href="https://gr-oborona.ru/pub/offline/1119876249.html" target="_blank" rel="noopener" style="color:inherit">https://gr-oborona.ru/pub/offline/1119876249.html</a> (дата обращения: 08.12.2026).</li>
+        <li>URL: <a class="ext" href="https://news.ru/culture/zhivoj-i-paradoksalnyj-dugin-o-zhizni-i-tvorchestve-egora-letova" target="_blank" rel="noopener" style="color:inherit">https://news.ru/culture/zhivoj-i-paradoksalnyj-dugin-o-zhizni-i-tvorchestve-egora-letova</a> (дата обращения: 08.12.2026).</li>
+        <li>URL: <a class="ext" href="https://ngs55.ru/text/entertainment/2024/09/10/74055863/" target="_blank" rel="noopener" style="color:inherit">https://ngs55.ru/text/entertainment/2024/09/10/74055863/</a> (дата обращения: 09.12.2026).</li>
+        <li>URL: <a class="ext" href="https://gr-oborona.ru/" target="_blank" rel="noopener" style="color:inherit">https://gr-oborona.ru/</a> (дата обращения: 09.12.2026).</li>
+        <li>URL: <a class="ext" href="https://snob.ru/music/pust-mne-budet-khuzhe-kakim-byl-nastoiashchii-egor-letov/" target="_blank" rel="noopener" style="color:inherit">https://snob.ru/music/pust-mne-budet-khuzhe-kakim-byl-nastoiashchii-egor-letov/</a> (дата обращения: 09.12.2026).</li>
+        <li>URL: <a class="ext" href="https://finam.fm/archive-view/2515/2/" target="_blank" rel="noopener" style="color:inherit">https://finam.fm/archive-view/2515/2/</a> (дата обращения: 10.12.2026).</li>
+        <li>URL: <a class="ext" href="https://pikabu.ru/story/o_chem_pesnya_egora_letova_pro_durachka_10637835" target="_blank" rel="noopener" style="color:inherit">https://pikabu.ru/story/o_chem_pesnya_egora_letova_pro_durachka_10637835</a> (дата обращения: 10.12.2026).</li>
+        <li>URL: <a class="ext" href="https://daily.afisha.ru/music/12951-arhiv-afishi-intervyu-maksima-semelyaka-s-egorom-letovym/" target="_blank" rel="noopener" style="color:inherit">https://daily.afisha.ru/music/12951-arhiv-afishi-intervyu-maksima-semelyaka-s-egorom-letovym/</a> (дата обращения: 10.12.2026).</li>
+        <li>URL: <a class="ext" href="https://grob-hroniki.org/article/1994/art_1994-01-xxb.html" target="_blank" rel="noopener" style="color:inherit">https://grob-hroniki.org/article/1994/art_1994-01-xxb.html</a> (дата обращения: 11.12.2026).</li>
+        <li>URL: <a class="ext" href="https://gr-oborona.ru/pub/offline/1126545107.html" target="_blank" rel="noopener" style="color:inherit">https://gr-oborona.ru/pub/offline/1126545107.html</a> (дата обращения: 12.12.2026).</li>
+      </ol>
+    </div>
+  </section>
+  </main>
+
+<footer class="foot gutter">
+  <div class="wrap">
+    <span>Егор Летов: творчество и его развитие во времени</span>
+    <span>Сергей Иванов, 2026</span>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <div class="panel light" id="panel" role="dialog" aria-modal="true" aria-labelledby="sheetLbl" tabindex="-1">
+    <div class="sheet-bar gutter">
+      <span class="lbl" id="sheetLbl"></span>
+      <button class="sbtn" id="sClose" type="button">Закрыть ✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<template id="tpl-1" data-tone="light">
+    <div class="band gutter">
+      <div class="ghost" data-speed="0.22" aria-hidden="true">1982–1984</div>
+      <div class="wrap">
+        <p class="stamp">Этап 1</p>
+        <h2 class="rough">Шизанувшийся рокер</h2>
+        <p class="years">Группа «Посев», 1982–1984</p>
+      </div>
+    </div>
+    <div class="text gutter">
+      <div class="col">
+        <p>Игорь Фёдорович Летов родился 10 сентября 1964 года в Омске и был болезненным ребёнком. <a class="ext" href="https://grob-hroniki.org/article/2008/art_2008-02-27e.html" target="_blank" rel="noopener">По словам старшего брата</a>, Сергея Летова, Егор перенёс в детстве 14 клинических смертей. Из-за слабого здоровья родители относились к Егору с трепетом. Его никогда не наказывали, он ничего не делал по дому, а все его просьбы сразу же исполнялись. Мать Егора, Тамара Георгиевна, считала, что он всё равно скоро умрёт. Результатом такого воспитания стал выпуск из школы без аттестата. Однако назвать Летова неучем трудно. <a class="ext" href="https://www.msk.kp.ru/daily/24052/104359/" target="_blank" rel="noopener">Из интервью отца рок-музыканта</a> мы узнаём следующее:</p>
+        <blockquote class="quote has-face"><p>…сын хорошо развивался и уже в два года хорошо разговаривал и рано начал читать… серьёзно занялся игрой на гитаре, шесть лет ходил к репетитору… а в подростковом возрасте вместе с друзьями стал сочинять свои песни.</p><cite>Отец Егора Летова, из интервью</cite><img class="qface" src="father.webp" alt="Отец Егора Летова" width="300" height="400" loading="lazy"></blockquote>
+        <figure class="side"><img src="sergey.webp" alt="Сергей Летов с саксофоном" width="270" height="360" loading="lazy"><figcaption>Сергей Летов</figcaption></figure>
+        <p>И это неудивительно: в родительском доме была огромная библиотека, а Сергей постоянно привозил в Омск редкие книги и запрещённые пластинки. Егор заслушивался французскими шансонье, западным роком в лице The Beatles и Led Zeppelin и, конечно, подпольной рок-сценой СССР. Он много читал, причём всё подряд: от научно-популярной до классической и авангардной литературы, вроде Бердяева и Даниила Хармса. Среди наиболее повлиявших на его творчество писателей <a class="ext" href="https://gr-oborona.ru/pub/offline/1119876249.html" target="_blank" rel="noopener">Егор будет выделять</a> Достоевского, Александра Введенского, Андрея Платонова, Хорхе Луиса Борхеса и многих других.</p>
+        <p>И вот на дворе конец 1982 года. Молодой ещё Егор Летов вместе со своим знакомым Андреем Бабенко по прозвищу «Босс» собирает свой первый музыкальный проект — «Посев». Своим названием группа обязана одноимённому диссидентскому журналу Народно-Трудового союза, который историком-американистом Николаем Яковлевым обвинялся в сотрудничестве с американской и британской разведками. Сами авторы журнала заявляли о поддержке российского освободительного движения. Название было как минимум провокационным, а как максимум нелегальным. То же можно сказать и о летовском творчестве этого периода.</p>
+        <p>В 1984 году «Посев» записал первые альбомы. Всё это писалось на катушки в ужасных условиях. Например, Летов мог собрать со своих друзей по магнитофону и записать на каждый из них по одной из инструментальных партий, потом он включал все партии одновременно и пел под эту фонограмму, фиксируя результат. Ещё большей «андерграудности» этим записям придавал школьный портфель, использовавшийся вместо ударной установки. Главной целью Егора было создать что-то, что будет не похоже ни на что. И, нужно отдать должное Летову, у него это вышло.</p>
+        <figure class="photo">
+          <img src="posev.webp" alt="Чёрно-белая фотография: Андрей Бабенко, Евгений Деев и Игорь Летов (слева направо) с гитарами у окна с занавеской" width="960" height="646" loading="lazy">
+          <figcaption>Слева направо: Андрей Бабенко, Евгений Деев и Игорь Летов</figcaption>
+        </figure>
+        <p>Всего у «Посева» около одиннадцати альбомов; восемь из них дошли до нас в виде перезаписей и переизданий. В этот период Летов находился в активном творческом поиске: искал собственное звучание, голос и темы. Он писал обо всём, что его окружало, затрагивая самые разные вопросы — от человеческого одиночества (песня «Ветер с гор») до антитоталитаризма, который позднее станет одной из важных тем его творчества (песня «Казармы»).</p>
+        <p>Показательный пример — песня «Возвращение домой». В ней описан долгий путь лирического героя в иной мир, где «свет навсегда воцарится в сердце». За время странствия герой «растерял все ключи, стремена и цепи» и теперь идёт налегке, освободившись от оков прежней жизни. По настроению эта композиция необычно спокойная и тихая: она контрастирует не только с более поздними работами Летова, но и с большинством песен того же периода.</p>
+        <figure class="photo cover">
+          <img src="posev-cover.webp" alt="Разворот обложки: слева задняя сторона с названием «Посев. Всякие картинки» и списком из семи песен, справа лицевая сторона с надписью POSSEV и чёрно-белой фотографией на красном фоне" loading="lazy">
+          <figcaption>Обложка переиздания альбома «Всякие картинки», второй песней на нём идёт «Шизанувшийся рокер»</figcaption>
+        </figure>
+        <p>А вот текст песни «Шизанувшийся рокер» вполне похож на работы «Гражданской обороны». Вот он:</p>
+        <div class="note"><b>Текст песни «Шизанувшийся рокер»</b><p class="lyr">Они не знают кто я —<br>Шизанувшийся рокер<br>поклоняюсь богу рока<br>Он с длинными волосами<br>с рогатой гитарой<br>Танцевать деточка ночью<br>Двигаться в методическом ритме</p><p class="lyr">Надо трупные пятна по потолку<br>Чтобы кровь на лице, на губах,<br>На прочем, но кротко<br>Магический ритуал<br>В сказочный андеграунд</p><p class="lyr">А ты бедное<br>живёшь в этом мире<br>Во всяком случае<br>гораздо более реальном, чем мой,<br>одиночный<br>Одиночная камера<br>для ассоциативных поисков<br>в подвале подсознания.<br>Взмывают пузыри,<br>круги на воде,<br>мимолётное отражение,<br>потом на небе снова туда же<br>круги кругом<br>мы насквозь<br>промокли насквозь<br>любовью в танце<br>А ты бедное<br>живёшь в этом мире<br>живёшь в этом мире</p></div>
+        <p>Текст производит жуткое впечатление, словно написан под влиянием психоделического опыта. Упоминания крови и трупных пятен, а также эпитеты «магический ритуал» и «сказочный андеграунд» создают картину ритуального жертвоприношения некоему «Богу рока». Его образ — длинные волосы и рогатая гитара — напоминает дьявольскую фигуру. Отсутствие рифмы и устойчивого ритма, резкие переходы между образами и необычные грамматические конструкции делают повествование фрагментарным, создавая ощущение бессвязного бреда.</p>
+        <p>Лирический герой представляет собой собирательный образ советского рок-музыканта-любителя начала 1980-х. Днём он ведёт жизнь самого обычного человека, а ночью устраивает ритуальные танцы-концерты. Кроме того, в песне описывается отношение к нему общества и государства, которое стремится запереть «рокера» в «одиночной камере для ассоциативных поисков». Образ шизанувшегося рокера хорошо подходит самому Летову. <a class="ext" href="https://news.ru/culture/zhivoj-i-paradoksalnyj-dugin-o-zhizni-i-tvorchestve-egora-letova" target="_blank" rel="noopener">Со слов Александра Гельевича Дугина:</a></p>
+        <blockquote class="quote has-face"><p>В обычной жизни Егор был очень мирным и скромным.</p><cite>Александр Гельевич Дугин</cite><img class="qface" src="dugin.webp" alt="Александр Гельевич Дугин" width="300" height="400" loading="lazy"></blockquote>
+        <p>Это совсем не вяжется с его концертным образом.</p>
+        <p>В итоге песня вполне могла бы вписаться в творчество Летова середины 1990-х. В ней есть и противопоставление маргинала системе, и жестокие образы, складывающиеся в цепочку метафор. По сути, это манифест контркультуры: герой не пытается встроиться в систему, а превращает собственную чуждость ей в оружие.</p>
+        <p>Итак, время «Посева» — период поисков. Летов перебирает темы, постепенно формирует собственный стиль, а в отдельных песнях уже угадываются черты его позднего творчества — например, в «Шизанувшемся рокере». При этом он не отказывается от ранних произведений: многие экспериментальные песни позднее лягут в основу новых работ. «Игрушки» превратятся в «Среди заражённого логикой мира» из альбома «Мышеловка», а «Путешествие» — в «На наших глазах». Некоторые композиции почти без изменений перейдут в другие проекты. Так, «Снаружи всех измерений» войдёт в альбом «Зачем снятся сны?».</p>
+        <p>«Посев» просуществовал недолго. В 1984 году, после выпуска альбома «Регги, панк и рок-н-ролл», который Летов считал лучшей работой группы, проект под усилившимся давлением начал постепенно угасать, уступая место новому коллективу с более патриотичным названием. Окончательно «Посев» распался в 1985 году.</p>
+      </div>
+      <p class="pull rough"><span>Ищет свой звук, свой голос.</span></p>
+    </div>
+</template>
+<template id="tpl-2" data-tone="dark">
+    <div class="band gutter">
+      <div class="ghost" data-speed="0.22" aria-hidden="true">1984–1990</div>
+      <div class="wrap">
+        <p class="stamp">Этап 2</p>
+        <h2 class="rough">Всё идёт по плану</h2>
+        <p class="years">«Гражданская оборона», 1984–1990</p>
+      </div>
+    </div>
+    <div class="text gutter">
+      <div class="col">
+        <p>Летов же долго без дела не сидел. 8 ноября 1984 года была образована «Гражданская оборона». При этом некоторое время обе группы существовали одновременно. А уже в 1985 году началась запись двух первых альбомов, «Поганая молодёжь» и «Оптимизм», однако выпустить их не удалось. <a class="ext" href="https://ngs55.ru/text/entertainment/2024/09/10/74055863/" target="_blank" rel="noopener">Мать одного из членов группы донесла на коллектив в органы</a>, и начались преследования со стороны КГБ. В итоге Летов оказался на принудительном лечении в психиатрической больнице.</p>
+        <figure class="photo">
+          <img src="go-band.webp" alt="Чёрно-белая фотография: четверо участников «Гражданской обороны» у кирпичной стены, двое из них в круглых тёмных очках" width="1112" height="720" loading="lazy">
+          <figcaption>Состав «Гражданской обороны»: Егор Летов, Константин «Кузя УО» Рябинов, Олег «Манагер» Судаков и, вероятно, Игорь «Джефф» Жевтун</figcaption>
+        </figure>
+        <p>Здесь стоит сказать, что Егор любил мифологизировать свою биографию. <a class="ext" href="https://grob-hroniki.org/books/anarhi/1056980189.html" target="_blank" rel="noopener">Со слов самого Летова</a>, в больнице ему давали сверхсильные дозы нейролептиков, что медленно сводило музыканта с ума. Для сохранения рассудка он постоянно сочинял стихи и передавал их на волю через своего соратника Олега Судакова. Другое мнение имел брат музыканта — Сергей Летов. <a class="ext" href="https://snob.ru/music/pust-mne-budet-khuzhe-kakim-byl-nastoiashchii-egor-letov/" target="_blank" rel="noopener">По его словам</a>, родителям удалось договориться, чтобы Егор в больнице не получал ничего, кроме витаминов; более того, мать упросила санитаров тайно отпускать его домой, где он сочинял стихи, играл на гитаре и слушал музыку. Но вне зависимости от того, испытывал ли Летов влияние психотропных веществ или нет, после 1986 года в его музыкальной карьере наступил подъём.</p>
+        <p>Так, 12 апреля 1987 года Егор, до этого под разными предлогами избегавший крупных концертов, вместе со своей командой принял участие в I Новосибирском рок-фестивале. На сцене они успели сыграть четыре песни общей продолжительностью двадцать пять минут, после чего были выгнаны организаторами. Этот концерт разнёс славу о группе по всей стране. Впоследствии журналист Александр Кушнир в книге «100 магнитоальбомов советского рока» так описал это событие:</p>
+        <blockquote class="quote has-face"><p>Панк-рок существовал в СССР ровно двадцать минут — во время концерта «Гражданской обороны» в Новосибирске. Всё остальное — это уже постпанк.</p><cite>Александр Кушнир, «100 магнитоальбомов советского рока»</cite><img class="qface" src="kushnir.webp" alt="Александр Кушнир" width="300" height="400" loading="lazy"></blockquote>
+        <p>Новосибирское выступление придало Летову уверенности. За следующие два года группа записала шестнадцать альбомов, в которые вошли одни из самых известных песен «Гражданской обороны»: «Зоопарк», «Он увидел солнце», «Всё идёт по плану», «Солдатами не рождаются», «Моя оборона», «Всё как у людей» и «Русское поле экспериментов».</p>
+        <figure class="photo cover square">
+          <img src="go-cover.webp" alt="Обложка альбома «Всё идёт по плану»: чёрно-белый портрет человека в круглых очках за колючей проволокой на сине-зелёном фоне" width="1100" height="1096" loading="lazy">
+          <figcaption>Обложка альбома «Всё идёт по плану»</figcaption>
+        </figure>
+        <p>В этот период окончательно формируется узнаваемый летовский стиль. Среди его характерных черт — превращение абстрактных понятий в буквальные образы («по комнате летала пустота»), сюрреалистические и абсурдные сочетания («вечность пахнет нефтью», «я видел съехавшие крыши сапогом», «в руках ребёнка сверкает нож»), навязчивые рефрены («всё идёт по плану», «всё как у людей»), а также неопределённо-личные конструкции, создающие образ толпы. Важную роль играют отсылки к фольклору и литературе, переосмысление пословиц и крылатых выражений.</p>
+        <p>На первый план выходят темы социальной борьбы и конфликта человека с государством. В «Харакири» противопоставлены две категории людей: честные и те, кто утратил себя под влиянием системы. В «Зоопарке» герой ищет близких по духу людей, чтобы объединиться с ними и сбежать из зоопарка — метафоры общества и государства. Одновременно развивается тема смерти и бессмысленности человеческого существования: в «Оптимизме» любые проявления жизни — слёзы, смех или творчество — становятся предвестниками смерти, после которой человеку должно стать «легко».</p>
+        <p>Главной работой этого периода, без сомнений, можно назвать «Всё идёт по плану». Это сатирическая песня, построенная всего на четырёх аккордах и так хорошо попавшая в настроение перестройки:</p>
+        <div class="note"><b>Текст песни «Всё идёт по плану»</b><p class="lyr">Границы ключ переломлен пополам<br>А наш батюшка Ленин совсем усоп<br>Он разложился на плесень и на липовый мёд<br>А перестройка всё идёт и идёт по плану<br>И вся грязь превратилась в голый лёд<br>И всё идёт по плану<br>Всё идёт по плану</p><p class="lyr">А моя судьба захотела на покой<br>Я обещал ей не участвовать в военной игре<br>Но на фуражке на моей серп и молот и звезда<br>Как это трогательно — серп и молот и звезда<br>Лихой фонарь ожидания мотается<br>И всё идёт по плану<br>Всё идёт по плану</p><p class="lyr">А моей женой накормили толпу<br>Мировым кулаком растоптали ей грудь<br>Всенародной свободой растерзали ей плоть<br>Так закопайте ж её во Христе —<br>Ведь всё идёт по плану<br>Всё идёт по плану</p><p class="lyr">Один лишь дедушка Ленин хороший был вождь<br>А все другие остальные — такое дерьмо<br>А все другие враги и такие мудаки<br>Над родною над отчизной бесноватый снег шёл<br>Я купил журнал «Корея» — там тоже хорошо<br>Там товарищ Ким Ир Сен, там тоже, что у нас<br>Я уверен, что у них тоже самое —<br>И всё идёт по плану<br>Всё идёт по плану</p><p class="lyr">А при коммунизме всё будет зашибись<br>Он наступит скоро — надо только ждать<br>Там всё будет бесплатно, там всё будет в кайф<br>Там наверное вообще не надо будет умирать<br>Я проснулся среди ночи и понял, что -<br>Всё идёт по плану<br>Всё идёт по плану</p><p class="lyr">А всё идёт по плану<br>Всё идёт по плану</p></div>
+        <p>Смысл песни подаётся достаточно прямо, но многие, <a class="ext" href="https://grob-hroniki.org/article/1998/art_1998-12-10a.html" target="_blank" rel="noopener">со слов Летова</a>, всё равно понимают её неправильно. Поэтому в одном из интервью поэту пришлось пояснять, что эта работа написана не от его лица и не в его стиле. Она отражает события через призму «простого советского человека» — спившегося, усталого, опустившегося мужчины. Однажды он вернулся домой, а от него ушла жена; он включил телевизор, взял бутылочку пенного и стал смотреть новости по Центральному телевидению. Именно поток мыслей, возникший во время просмотра новостей, лёг в основу песни.</p>
+        <p>Текст произведения — злобная насмешка над советской идеологией. Сатира основана на утрировании советских штампов («хороший был вождь», «дедушка Ленин», обещания скорого коммунизма, при котором всё будет хорошо). Высмеиваются привычные образы вождей, в частности Ленина, которого пропаганда чуть ли не обожествляла («А наш батюшка Ленин совсем усоп / Он разложился на плесень и на липовый мёд»). Отдельное место занимает обыденная и обсценная лексика, она придаёт тексту живости. Самая же запоминающаяся часть песни — рефрен «всё идёт по плану» — не столько означает, что всё хорошо, сколько констатирует факт движения в каком-то направлении, а то, насколько это направление правильное, зависит от самого человека. Под конец анализа хотелось бы привести <a class="ext" href="https://grob-hroniki.org/article/1998/art_1998-12-10a.html" target="_blank" rel="noopener">слова самого Летова:</a></p>
+        <blockquote class="quote has-face"><p>«Всё идёт по плану», например, — страшная ведь песня, трагическая, и не «ура» в ней звучит. Она ведь не буквально воспринимается. …Да, это серьёзно. Но это издевательство.</p><cite>Егор Летов, из интервью</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <p>В конце 1980-х началась так называемая «гробомания»: группа приобрела огромную популярность и рисковала стать частью шоу-бизнеса — превратиться в ту самую «попсу», которую Летов принципиально не принимал.</p>
+        <p>В 1990 году Летов решил, что «Гр.Об.» исчерпала себя, и распустил группу. На этом этапе можно подвести промежуточные итоги.</p>
+        <p>Этот этап, безусловно, один из самых плодотворных в карьере Летова. Найдя собственный стиль и в музыке, и в поэзии, он выпускал альбомы один за другим. Многие из них так или иначе обращались к социальной тематике. Однако к 1990 году эта тема либо исчерпала себя, либо стала для Летова той самой ненавистной «попсой». Поэтому музыкант решил сменить направление, обратившись к метафизике и психоделике.</p>
+      </div>
+      <p class="pull rough"><span>Сатира в лоб, без сложных метафор.</span></p>
+    </div>
+</template>
+<template id="tpl-3" data-tone="light">
+    <div class="band gutter">
+      <div class="ghost" data-speed="0.22" aria-hidden="true">1990–1993</div>
+      <div class="wrap">
+        <p class="stamp">Этап 3</p>
+        <h2 class="rough">Снаружи всех измерений</h2>
+        <p class="years">1990–1993, дилогия «Детские песенки»</p>
+      </div>
+    </div>
+    <div class="text gutter">
+      <div class="col">
+        <p>После роспуска «Гражданской обороны» Летов обратился к экспериментальным проектам и сосредоточился преимущественно на студийной работе. Функции студии выполняла его собственная квартира. В это время он экспериментировал с психотропными веществами, изучал фольклор и шаманизм, а также ездил на Урал, чтобы исследовать, по его выражению, «мистические явления и оккультные науки». Под влиянием этого опыта Летов записал психоделический альбом «Прыг-скок: детские песенки». На его характер повлиял и укус энцефалитного клеща, который музыкант перенёс незадолго до записи. Температура поднялась до 41 градуса и держалась около месяца; всё это время Летов почти не спал. Врачи предупреждали, что он может сойти с ума или оказаться парализованным, однако этого не произошло.</p>
+        <p>«Прыг-скок: детские песенки» заметно отличается от предыдущих работ. Во-первых, в нём гораздо меньше обсценной лексики: первое нецензурное слово появляется лишь в пятой песне. Во-вторых, звучание стало мягче по сравнению с «оборонским»: исчезли привычные перегрузы и скрежещущие соло. В-третьих, структура композиций стала напоминать обрядовые песнопения, что говорит о значительном влиянии фольклора. Главное же изменение — смещение акцента с социальной тематики на смерть, психоделику и метафизику.</p>
+        <figure class="photo">
+          <img src="pryg-skok-2005-12.webp" alt="Кузя «УО» Рябинов, Игорь «Джо» Жевтун и Егор Летов на природе" width="1024" height="973" loading="lazy">
+          <figcaption>Слева-направо: Кузя "УО" Рябинов, Игорь "Джо" Жевтун и Егор Летов</figcaption>
+        </figure>
+        <h3>«Про дурачка»: фольклор, смерть и изменённое сознание</h3>
+        <p>Все эти изменения особенно заметны в песне «Про дурачка»:</p>
+        <div class="note"><b>Текст песни «Про дурачка»</b><p class="lyr">Ходит дурачок по лесу<br>Ищет дурачок глупей себя<br>Ходит дурачок по лесу<br>Ищет дурачок глупей себя</p><p class="lyr">Идёт Смерть по улице, несёт блины на блюдце<br>Кому вынется — тому и сбудется<br>Тронет за плечо, поцелует горячо<br>Полетят копейки из-за пазухи долой</p><p class="lyr">Ходит дурачок по лесу<br>Ищет дурачок глупее себя<br>Ходит дурачок по лесу<br>Ищет дурачок глупее себя</p><p class="lyr">Зубастые колёса завертелись в башке<br>В промокшей башке под бронебойным дождём<br>Закипела ртуть, замахнулся кулак -<br>Да только если крест на грудь, то на последний глаз — пятак</p><p class="lyr">Ходит дурачок по лесу<br>Ищет дурачок глупее себя<br>Ходит дурачок по лесу<br>Ищет дурачок глупее себя</p><p class="lyr">Моя мёртвая мамка вчера ко мне пришла<br>Всё грозила кулаком, называла дураком<br>Предрассветный комар опустился в мой пожар<br>Захлебнулся кровью из моего виска</p><p class="lyr">Ходит дурачок по лесу<br>Ищет дурачок глупее себя<br>Ходит дурачок по лесу<br>Ищет дурачок глупее себя</p><p class="lyr">А сегодня я воздушных шариков купил<br>Полечу на них над расчудесной страной<br>Буду пух глотать, буду в землю нырять<br>И на все вопросы отвечать: «ВСЕГДА ЖИВОЙ!»</p><p class="lyr">Ходит дурачок по лесу<br>Ищет дурачок глупее себя<br>Ходит дурачок по лесу<br>Ищет дурачок глупее себя</p><p class="lyr">Светило солнышко и ночью и днём<br>Не бывает атеистов в окопах под огнём<br>Добежит слепой, победит ничтожный<br>Такое вам и не снилось</p><p class="lyr">Ходит дурачок по небу<br>Ищет дурачок глупее себя<br>Ходит дурачок по небу<br>Ищет дурачок глупее себя</p></div>
+        <p>Здесь мы имеем и классическую для сказок фигуру «дурачка», и ряд парадоксов («дурачок ищет глупее себя»; «добежит слепой, победит ничтожный»; «светило солнышко и ночью и днём»), и отсылки к фольклору. К примеру, первые строки первого куплета — видоизменённое начало гадания. В оригинале они выглядели так: «Идёт смерть по улице, / Несёт блин на блюдце, / Кому кольцо вынется — / Тому сбудется». А весь припев — переиначенная присказка: «Ходит рыжичек по лесу, ищет рыжичек рыжее себя». Есть в композиции и афоризм «Не бывает атеистов в окопах под огнём», точное авторство которого до сих пор не установлено, а строчка «Зубчатые колёса завертелись в башке» может отсылать к произведению Рюноскэ Акутагавы «Зубчатые колёса», в котором автор, в том числе, описывает свои галлюцинации в виде вращающихся перед глазами зубчатых колёс.</p>
+        <p>С отсылками разобрались, но что можно сказать о смысле и сюжете песни? Здесь всё неоднозначно. Летов не стремился подробно объяснять происходящее в своих текстах, поэтому песня оставляет большой простор для интерпретаций. В интернете можно найти множество попыток её объяснить. Я остановлюсь на двух версиях, которые кажутся мне наиболее убедительными.</p>
+        <p>Наиболее распространённая версия гласит, что в «Про дурачка» Летов поёт о себе. <a class="ext" href="https://finam.fm/archive-view/2515/2/" target="_blank" rel="noopener">Со слов Сергея Летова:</a></p>
+        <blockquote class="quote has-face"><p>Ну, вот «ходит дурачок по лесу»… Дело в том, что в этот ужасный, безобразный Чкаловский посёлок из пятиэтажек хрущёвских, он окружён лесом со всех сторон, берёзовыми рощами. И Игорь сочинял, исключительно гуляя по вот этим берёзовыми рощам. … Он надевал валенки, он зимой ходит в валенках, и он гулял по лесу. И в лесу он как раз сочинял песни, заходя иногда на кладбище, на котором покоится наша мать. Много всякого разного… … Это не какая-то придумка, это та жизнь, которая окружала его непосредственно. «Дурачок по лесу» — это он, конечно, о себе пишет.</p><cite>Сергей Летов, из интервью</cite><img class="qface" src="sergey.webp" alt="Сергей Летов" width="300" height="400" loading="lazy"></blockquote>
+        <p>Из этого можно предположить, что одни куплеты и рефрен описывают повседневную жизнь Летова в Омске, а другие передают его состояние после укуса энцефалитного клеща.</p>
+        <p>Согласно другой версии, песня может символизировать ужасы войны. Лирический герой бродит по лесу во время боя и ищет кого-то глупее себя: ведь обычно побеждает тот, кто умнее. По полю боя движется смерть, которая словно жребием выбирает того, кого заберёт. Это подчёркивает мысль о том, что в масштабном сражении исход зависит не только от мастерства, но и от случая. Герою пока везёт: он теряет зрение из-за ранения, но остаётся жив («на последний глаз — пятак»). Затем описывается агония персонажа: в горячечном бреду к нему является умершая мать. В финале, лишившись зрения, герой словно освобождается от реального мира и погружается в мир фантазий. Теперь он может летать на воздушных шариках, а солнце в его мире светит круглые сутки.</p>
+        <p><a class="ext" href="https://pikabu.ru/story/o_chem_pesnya_egora_letova_pro_durachka_10637835" target="_blank" rel="noopener">Есть и мнение, что песня «Про дурачка» — о поумнении человека.</a></p>
+        <p>Как видно, песня «Про дурачка», как и весь альбом «Прыг-скок», кардинально отличается от работ Летова времён «Гражданской обороны» — и по содержанию, и по использованным художественным приёмам.</p>
+        <h3>«Сто лет одиночества»: свобода и смерть</h3>
+        <p>Ещё дальше от раннего творчества Летова отстоит следующий альбом — «Сто лет одиночества», который сам музыкант считал своей лучшей работой. Отчасти на него повлияла смерть близкой подруги Егора, Янки Дягилевой. В этом альбоме Летов обращается к непривычным для себя темам любви и одиночества, сохраняя при этом характерные танатологические мотивы. Изменилось и звучание: оно стало более насыщенным, мелодичным и сложным.</p>
+        <figure class="photo">
+          <img src="sto-let-odinochestva-cover.webp" alt="Обложка альбома «Сто лет одиночества»" width="1000" height="1000" loading="lazy">
+          <figcaption>Сто лет одиночества, 1992 год</figcaption>
+        </figure>
+        <p>В альбом вошла песня, которая позволяет увидеть один из принципов летовского стихосложения. Композиция «Передозировка» построена на перечислениях: Летов словно обрушивает на слушателя поток слов, которые объединяет не столько рифма — её здесь нет, — сколько эффект передозировки: смыслов, образов и фраз.</p>
+        <p>Центральное место в альбоме занимает «Вечная весна». Её название отсылает к строке из песни Валерия Ободзинского: «…три месяца зима и вечная весна». Главная идея композиции заключена в оксюмороне «вечная весна в одиночной камере»: с одной стороны, весна символизирует обновление и освобождение, с другой — одиночная камера воплощает полную несвободу. Источник свободы, по мысли автора, всегда существует внутри человека — где-то «под столетними сугробами библейских анекдотов, похотливых православных и прожорливых католиков…». Тема свободы звучит и в первой композиции альбома, которая так и называется — «Свобода». Её текст позволяет предположить, что подлинная свобода для Летова наступает лишь после смерти: «Как и что обрёл-обнял летящий Башлачёв? / Это знает моя свобода». Башлачёв умер в 1988 году, поэтому ответ на этот вопрос, согласно такой трактовке, можно получить лишь после собственной смерти.</p>
+        <figure class="side"><img src="yanka.webp" alt="Егор Летов и Янка Дягилева" width="270" height="270" loading="lazy"><figcaption>Егор Летов и Янка Дягилева</figcaption></figure>
+        <p>Подобный взгляд мог сформироваться под влиянием череды утрат: сначала умерла мать Летова, затем его кумир Александр Башлачёв, друг Дмитрий Селиванов и, наконец, Янка Дягилева. Эти события заставили Егора задуматься о собственной смерти и даже о самоубийстве. Поэтому альбом «Сто лет одиночества» создавался как последний. Однако в процессе работы настроение Летова изменилось: он вновь вернулся в публичное пространство, стал одним из соучредителей партии Дугина и Лимонова и в 1993 году восстановил «Гражданскую оборону».</p>
+      </div>
+      <p class="pull rough"><span>Панк перестаёт быть единственным языком: на первый план выходят смерть, фольклор и метафизика.</span></p>
+    </div>
+</template>
+<template id="tpl-4" data-tone="dark">
+    <div class="band gutter">
+      <div class="ghost" data-speed="0.22" aria-hidden="true">1993–1997</div>
+      <div class="wrap">
+        <p class="stamp">Этап 4</p>
+        <h2 class="rough">Вижу, поднимается с колен моя Родина</h2>
+        <p class="years">1993–1997 и возвращение «Гражданской обороны»</p>
+      </div>
+    </div>
+    <div class="text gutter">
+      <div class="col">
+        <p>В 1993 году Россия пережила масштабные потрясения, свидетелем которых стал Летов. Особенно сильное впечатление на него произвели события «Чёрного октября», после которых он всерьёз заинтересовался политикой. Вскоре его пригласили присоединиться к «Русскому прорыву» — радикальному рок-движению, выступавшему против режима Бориса Ельцина и созданному не без участия Эдуарда Лимонова и Александра Дугина. В 1994 году они учредили НБП<sup aria-label="см. юридическую пометку">*</sup>. 19 апреля 2007 года Московский городской суд признал организацию экстремистской и запретил её деятельность на территории Российской Федерации; решение вступило в силу 7 августа 2007 года.
+      </p>
+      <aside class="legal-note" role="note" aria-label="Юридическая пометка">
+        <span class="legal-note__label">Юридическая пометка</span>
+        Межрегиональная общественная организация «Национал-большевистская партия» (НБП) признана экстремистской организацией; её деятельность запрещена на территории Российской Федерации. Решение Московского городского суда от 19 апреля 2007 года вступило в силу 7 августа 2007 года.
+      </aside>
+      <p> В декабре 1993 года была восстановлена «Гражданская оборона». Причиной возвращения группы стало не только желание Летова высказаться о происходившем в стране, но и финансовые трудности: в предыдущий период он практически не выступал, что привело к нехватке денег. На фоне возобновления деятельности «Гражданской обороны» Летова пригласили в НБП<sup aria-label="см. юридическую пометку">*</sup>. Так начался самый спорный этап в творчестве музыканта, связанный с активной политической деятельностью.</p>
+        <figure class="photo photo-compact"><img src="dugin-limonov-letov.webp" alt="Александр Дугин, Эдуард Лимонов и Егор Летов" width="620" height="602" loading="lazy"><figcaption>Слева-направо: Александр Дугин, Эдуард Лимонов и Егор Летов</figcaption></figure>
+        <p>Егор стал регулярно выступать на партсобраниях вместе с Дугиным и Лимоновым, совершая максимально скандальные высказывания, которые, при этом, ещё и противоречили его ранней позиции. Как мы помним, в период «Посева» и первого созыва «Гражданской обороны» главными темами творчества Летова были борьба человека и системы, антитоталитаризм и критика коммунизма, в частности Советского Союза. Но что мы имеем теперь? Егор с ностальгией вспоминает СССР, поддерживает националистов и коммунистов. <a class="ext" href="https://grob-hroniki.org/article/1994/art_1994-05-28c.html" target="_blank" rel="noopener">В интервью от 28 мая 1994 года в ответ на вопрос про фашистов и коммунистов Летов ответил:</a></p>
+        <blockquote class="quote has-face"><p>Несомненно. Это солнечные силы, это силы… Это люди, которые опираются на идеи, которые стоят выше личности, надэгоистические. То есть, идеи, направленные на борьбу с одиночеством. Это, скажем… Люди опираются на систему ценностей, которая объединяет, а не разъединяет людей. Любая идея — пускай это будет фашизм, пускай это будет коммунизм, что угодно — это идея правильная, настоящая. Потому что всё, что ей противоречит — это смерть. Это разложение и смерть.</p><cite>Егор Летов, интервью, 28 мая 1994 года</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <p>А на вопрос про коммунизм:</p>
+        <blockquote class="quote has-face"><p>Вот. Я никогда не был противником коммунизма, именно настоящего коммунизма, который он должен быть. Коммунизм — это царство божие на земле.</p><cite>Егор Летов, интервью, 28 мая 1994 года</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <p>Долгое время я был убеждён, что творчество необходимо рассматривать отдельно от взглядов его создателя. Однако со временем эта позиция показалась мне ошибочной: мировоззрение автора неизбежно влияет на его произведения. Летов не стал исключением.</p>
+        <p>В этот период Егор вновь кардинально меняет направленность своего творчества. С 1993 по 1997 год «Гражданской обороной» было выпущено два альбома: «Солнцеворот» и «Невыносимая лёгкость бытия», которые принято рассматривать комплексно. В них происходит возвращение к истокам: основой творчества вновь становятся остро социальные и политические тексты, обильно приправленные обсценной лексикой и пропитанные военной тематикой. <a class="ext" href="https://www.afisha.ru/article/letov-1/" target="_blank" rel="noopener">Сам Летов так характеризовал эти альбомы:</a></p>
+        <blockquote class="quote has-face"><p>Эти альбомы — «Солнцеворот», «Невыносимая Легкость Бытия», — они сочинены после событий 1993 года, октября, когда, собственно говоря, реально восторжествовал… не то что восторжествовал — а, я считаю, было на весь мир показано, что такое есть вот наш, русский экзистенциализм. Когда горстка отстреливалась, по ним там били из танков, а все думали, что победим. Альбомы, собственно говоря, про это: когда человек полностью проиграл — и он поет, как он победил, и побеждает. Народ, как мне кажется, так до сих пор и не понимает ничего.</p><cite>Егор Летов, из интервью</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <figure class="side album-side"><img src="solntsevorot-cover.webp" alt="Обложка альбома «Солнцеворот»" width="791" height="791" loading="lazy"><figcaption>Обложка альбома «Солнцеворот»</figcaption></figure>
+        <p>Но есть и некоторые отличия в том, как Егор раскрывает эти темы. Вот, к примеру, песня «У войны не женское лицо», название которой отсылает к одноимённому произведению писательницы Светланы Алексиевич.</p>
+        <figure class="side album-side"><img src="nevyinosimaya-cover.webp" alt="Обложка альбома «Невыносимая лёгкость бытия»" width="1024" height="1030" loading="lazy"><figcaption>Обложка альбома «Невыносимая лёгкость бытия»</figcaption></figure>
+        <div class="note"><b>Текст песни «У войны не женское лицо»</b><p class="lyr">У войны не женское лицо<br>Но лёгкая женская поступь<br>Беспечная и сокрушительная, словно первый весенний дождь<br>Спелая рожь<br>Горит полыхает во мгле.</p><p class="lyr">У войны не женское лицо<br>Но женский лукавый смех<br>Лукавый, задорный и радостный, словно первый весенний гром<br>Белым крылом<br>Надежда мелькнула вдали.</p><p class="lyr">У войны не женское лицо<br>Но девичьи глаза<br>Глаза ненаглядные, тёплые, словно первый весенний день<br>Вещий олень<br>Бежит по алмазной траве.</p><p class="lyr">У войны не женское лицо…</p></div>
+        <p>В книге, к которой отсылает название песни, собраны рассказы женщин, участвовавших в Великой Отечественной войне. Это может навести на мысль, что Летов стремится показать войну как общее дело, затрагивающее каждого. Однако в своём творчестве он нередко обращается к названиям известных произведений скорее из-за их выразительности, чем ради прямой отсылки к содержанию.</p>
+        <p>Более вероятной кажется трактовка песни как своеобразного восхваления войны: ей приписываются черты прекрасной женщины. Она «беспечная и сокрушительная», её смех «лукавый, задорный и радостный», глаза — «ненаглядные, тёплые», а руки — «надёжные, нежные, праведные». Война неоднократно сравнивается с весной, которая ассоциируется с обновлением и возрождением.</p>
+        <p>Иначе раскрывается тема социальной борьбы. В песне «Пой, революция!» звучит прямой призыв к вооружённой борьбе против установившегося режима. По мысли автора, в ней должны участвовать все: «В поле дождик бродил живой / Ковылял по щекам ледяным / Поднимал в последний неравный бой / Тех, кто погиб молодых». Летов говорил: «Не согласие нам нужно в оккупированной стране, а революция: национально-освободительная, перерастающая в социальную… Только пламя революции поможет миру родиться заново, сотворить мир новый». Призывы к борьбе звучали и в раннем творчестве музыканта, но тогда они, как правило, не были столь прямыми.</p>
+        <p><a class="ext" href="https://grob-hroniki.org/article/1994/art_1994-01-xxb.html" target="_blank" rel="noopener">А песня «Новый день» и вовсе посвящена защитникам Дома Советов</a>. В октябре 1993-го Егор выступал у осаждённого Белого дома, впечатления, полученные в ходе этого события, он и переложил на бумагу. Летов всю свою жизнь ждал падения СССР, однако в итоге получил не совсем то, чего ожидал. В строчках «Сладостная месть, брошенная кость, краденая власть» он выражает собственное недовольство ельцинским режимом, «на моей земле воцарилась тень» отсылает к перестройке и последующему за ним правлению Ельцина.</p>
+        <p>«Новый день» почти противоположен песне «Всё идёт по плану». Первая передаёт собственные мысли автора, тогда как вторая — мысли лирического героя. В «Новом дне» позиция выражена прямо, хотя и через образы; во «Всё идёт по плану» она раскрывается посредством сатиры.</p>
+        <p>Если вернуться к идее комплексного рассмотрения альбомов, на которую намекал и сам Летов, можно заметить, что их драматургия выстроена по психологической модели Элизабет Кюблер-Росс. «Если [„Солнцеворот“] — это такое руководство к действию, то [„Лёгкость“] — это нечто, что после, что нужно осмыслять для того, чтобы делать», — говорил музыкант. В этой логике в альбомах можно увидеть несколько стадий переживания: отрицание — в песнях «Родина» и «Пой, революция!»; депрессию — в «Мёртвых» и «Победе», где постоянно возвращается образ смерти («Встать бы во весь рост — да нету больше ног»). Стадии торга здесь, пожалуй, нет: сам Летов едва ли склонен к компромиссам. Зато можно говорить о принятии — например, в «Дембельской», где герой ощущает «позднюю усталость», оглядывается назад и словно принимает случившееся.</p>
+        <p>Однако политический этап творчества Летова оказался недолгим. В 1996 году в газете «Советская Россия» вышло его интервью, в котором он критиковал Лимонова за поддержку Ельцина — политического противника, против которого они прежде выступали, — и призывал голосовать за Зюганова. Вскоре распался «Русский прорыв». На фоне конфликта с Лимоновым Летов покинул партию и к концу 1990-х отошёл от активной политической деятельности. В 2000-е годы он также дистанцировался от многих своих высказываний середины 1990-х.</p>
+        <p>Этот период можно считать одним из самых трудных в карьере Летова по нескольким причинам. Во-первых, из-за связей с НБП<sup aria-label="см. юридическую пометку">*</sup> от него отвернулись многие прежние соратники. <a class="ext" href="</p>
+        <blockquote>«Реализация такой программы — это горы трупов и реки крови».<footer>— <a class="ext" href="https://grob-hroniki.org/article/1994/art_1994-12-xxf.html" target="_blank" rel="noopener">Валерий Мурзин</a>, одним из первых выведший «Гражданскую оборону» на сцену, о пути, который выбрали Летов, Дугин и Лимонов</footer></blockquote>
+        <p>Олег Коврига, издавший пластинку «Всё идёт по плану», отказался от её распространения. Во-вторых, альбомы «Солнцеворот» и «Невыносимая лёгкость бытия» вышли лишь в 1997 году, когда политическая обстановка в России стала относительно спокойной, а в массовой культуре всё заметнее становились лёгкость, веселье и рейв. В-третьих, в этот период усугубились проблемы Летова с зависимостью. По словам Натальи Чумаковой, одной из его жён:</p>
+        <blockquote class="quote has-face"><p>«Эти простыни текстов к „Невыносимой лёгкости“ и „Солнцевороту“ — они как раз оттуда. Он закидывался, шёл в лес и возвращался с миллионом исписанных бумажек».</p><cite>Наталья Чумакова, из интервью</cite><img class="qface" src="chumakova.webp" alt="Наталья Чумакова с котом" width="300" height="400" loading="lazy"></blockquote>
+        <p>На этом этапе начался кризис состава: музыканты часто менялись, а Летов не хотел постоянно набирать новых людей, поскольку с ними приходилось заново сыгрываться.</p>
+        <p>Мне не очень близок этот этап из-за его чрезмерной политизированности. Можно возразить, что Летов и раньше писал о политике. Однако прежде он чаще делал это косвенно, не проговаривая свою позицию напрямую. В интервью 1990 года музыкант утверждал:</p>
+        <blockquote class="quote has-face"><p>«Я считаю, что у меня ни одной песни про политику нет».</p><cite>Егор Летов, интервью, 1990 год</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <p>И всё же в этом периоде есть то, что мне нравится: заметно выросло качество записи, а кроме того, появилась «Невыносимая лёгкость бытия» — одна из моих любимых песен.</p>
+      </div>
+      <p class="pull rough"><span>От антисоветского протеста — к политическому максимализму 1990-х.</span></p>
+    </div>
+</template>
+<template id="tpl-5" data-tone="light">
+    <div class="band gutter">
+      <div class="ghost" data-speed="0.22" aria-hidden="true">1997–2008</div>
+      <div class="wrap">
+        <p class="stamp">Этап 5</p>
+        <h2 class="rough">Зачем снятся сны?</h2>
+        <p class="years">1997–2008</p>
+      </div>
+    </div>
+    <div class="text gutter">
+      <div class="col">
+        <p>На мой взгляд, это один из лучших этапов творчества Летова. С 1997 по 2008 год вышло шесть альбомов. Два из них — «Сносная тяжесть небытия» и «Солнцеворот» — представляют собой новые версии альбомов 1997 года, а «Звездопад» — сборник перепетых советских песен, исполненных с характерным для «Гражданской обороны» инструментальным звучанием и вокалом Летова.</p>
+        <p>Начинался этот период непросто. Летов переживал творческий кризис и почти не писал новых песен вплоть до 2002 года. Пытаясь справиться с ним, он, по собственным воспоминаниям и свидетельствам близких, прибегал к стимуляторам, сочетая их с алкоголем. Это отражалось и на концертах: Егор мог забыть окончание песни или слова прямо во время исполнения, а иногда и вовсе отказывался петь, предпочитая рассказывать со сцены длинные, отвлечённые истории.</p>
+        <figure class="photo"><img src="letov-izhevsk-1999.webp" alt="Егор Летов на концерте в Ижевске" loading="lazy"><figcaption>Пьяный концерт в Ижевске 19 декабря 1999 года</figcaption></figure>
+        <p>Время шло, но вдохновение не возвращалось. При этом выпускать новый материал было необходимо, и Летов вспомнил о давней задумке — записать любимые советские песни в собственном исполнении. Так в 2002 году появился альбом «Звездопад». На одной пластинке оказались произведения Владимира Высоцкого, Булата Окуджавы, группы «Пламя», Веры Матвеевой и других авторов. Летову удалось объединить музыкальные образы ушедшей эпохи и придать им новое звучание.</p>
+        <figure class="photo cover square"><img src="zvezdopad-cover.jpg" alt="Обложка альбома «Звездопад»" loading="lazy"><figcaption>Обложка альбома «Звездопад»</figcaption></figure>
+        <p>Примерно через полгода после выхода «Звездопада» Летов написал первую за несколько лет новую песню — «Без меня». С неё началась работа над следующим альбомом. Кроме того, после противоречивых событий 1990-х «Гражданская оборона» вновь стала востребованной: коллектив регулярно гастролировал по России и начал выступать за рубежом. Что же изменилось?</p>
+        <p>Во-первых, изменилось само время. После появления «Нашего радио» в 1998 году российская рок-сцена пережила новый подъём. Популярность набирали молодые коллективы — «Король и Шут», «Ленинград», «Сплин», — а новую волну интереса переживали «ДДТ», «Би-2», «Алиса», «Машина времени», «Кино» и другие группы. Свою аудиторию вновь обрела и «Гражданская оборона», хотя на «Нашем радио» её песни не звучали.</p>
+        <p>Во-вторых, изменилась аудитория. В 1990-е годы концерты «Гражданской обороны» нередко сопровождались беспорядками, поэтому многие новые клубы неохотно соглашались принимать группу. В 2000-е ситуация постепенно изменилась: выступления стали больше походить на обычные концерты, а не на массовые побоища.</p>
+        <p>В-третьих, изменился сам Летов. Он дистанцировался от всего, что связывало его с НБП<sup aria-label="см. юридическую пометку">*</sup>, и полностью отошёл от политики.</p>
+        <blockquote class="quote has-face"><p>«Я человек смешной. Мне очень смешно, и всё».</p><cite><a class="ext" href="https://grob-hroniki.org/article/2000/art_2000-11-21a.html" target="_blank" rel="noopener">Егор Летов</a></cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <p>Кроме того, он стал реже употреблять алкоголь и другие вещества; по крайней мере, на концертах музыкант чаще появлялся в адекватном состоянии.</p>
+        <figure class="photo"><img src="grazhdanskaya-oborona-gorbunova-2004.webp" alt="Гражданская Оборона на концерте в ДК Горбунова" loading="lazy"><figcaption>Гражданская Оборона. Концерт в ДК Горбунова 13.11.2004</figcaption></figure>
+        <figure class="side"><img src="long-happy-life-cover.jpg" alt="Обложка альбома «Долгая счастливая жизнь»" loading="lazy"><figcaption>«Долгая счастливая жизнь»</figcaption></figure>
+        <p>В этой обстановке своеобразного перерождения были записаны альбомы «Долгая счастливая жизнь» (2004) и «Реанимация» (2005). <a class="ext" href="https://gr-oborona.ru/pub/pub/1095686537.html" target="_blank" rel="noopener">Одним из импульсов к их созданию стало пережитое Летовым состояние, связанное с алкогольной интоксикацией и реанимацией</a>. «Долгая счастливая жизнь» открывается описанием запоя: «Проснуться, протрясться, похмелиться и нажраться / А наутро проблеваться, похмелиться и нажраться». Центральной темой обоих альбомов становятся пограничные состояния человека. Сам Летов объяснял замысел так:</p>
+        <blockquote class="quote has-face"><p>Это как бы определенные сны о войне, сны человека, который находится в состоянии постоянной войны</p><cite>Егор Летов, из интервью</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <p>И действительно, одна из центральных тем этих альбомов — война. Но теперь это уже не война под политическими знамёнами, а внутреннее сражение человека за возможность увидеть и почувствовать мир. При этом в песнях сохраняются и другие темы. Например, «Беспонтовый пирожок» построен на цепочке бытовых наблюдений и фраз, услышанных в окружении музыкантов. Так, строка «звери по утрам басовито трубят» связана с котом Летова. Не исчезают и политические мотивы: песня «Собаки» стала реакцией на американское вторжение. Сохраняются также узнаваемые черты летовского стиля — навязчивые рефрены («Без меня», «Долгая счастливая жизнь», «Вселенская большая любовь»), обсценная лексика и чёрный юмор.</p>
+        <p>Альбомы получили заметный отклик. О релизах и выступлениях Летова писала газета «Коммерсантъ», «Ведомости» включили его в число людей года, а Земфира назвала два наиболее удачных российских релиза 2004 года — альбомы «Гражданской обороны» и «Дельфина».</p>
+        <p>После выхода этих альбомов у Летова вновь наступила творческая пауза, но на этот раз она длилась всего несколько месяцев. Егор описывал своё состояние так: «…где-то внутри пробка была…». Преодолеть творческий застой ему помог очередной психоделический эксперимент, после которого появился альбом «Зачем снятся сны?». Это последняя и, пожалуй, самая светлая работа Летова. В ней нет ни одного нецензурного слова. Изменился и вокал: он балансирует между торжественностью и скорбью и лишь изредка переходит в привычный резкий крик.</p>
+        <figure class="photo cover square"><img src="zachem-snyatsya-sny-cover.jpg" alt="Обложка альбома «Зачем снятся сны?»" loading="lazy"><figcaption>Обложка альбома «Зачем снятся сны»</figcaption></figure>
+        <p>Особенно ярко новое направление творчества проявляется в песне «Слава Психонавтам».</p>
+        <blockquote class="quote has-face"><p>«Альбом концептуальный, цельный и посвящается он астронавтам внутренних пространств всех времён и народов. Первая песня так и называется — „Слава Психонавтам“».</p><cite><a class="ext" href="https://gr-oborona.ru/pub/offline/1126545107.html" target="_blank" rel="noopener">Егор Летов</a>, о пластинке «Сто лет одиночества»</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <div class="note"><b>Текст песни «Слава Психонавтам»</b><p class="lyr">Великие стволы обрастают ветвями<br>Ветви не вечны — становятся суками<br>Сучья рубят — мы летим как ракеты<br>В сияющий космос внутри</p><p class="lyr">А значит слава психонавтам<br>Слава пионерам<br>Ура первопроходцам<br>Своих одиночных пространств<br>Своих беспримерных глубин</p><p class="lyr">Новые деревья впиваются в лето<br>Новые гнёзда на них свивают птицы<br>Новая алхимия, новая природа<br>Новая наша земля</p><p class="lyr">Так значит слава психонавтам<br>Слава пионерам<br>Ура первопроходцам<br>Своих беспредельных пространств<br>Своих разноцветных глубин<br>Это наш химический дом<br>Для печальных жителей Земли<br>Это наш химический дом<br>Для печальных жителей Земли</p><p class="lyr">Привычная болезнь не вернуться назад<br>Паническая жажда выздоравливать отсюда<br>Неистовые ангелы с голодными глазами<br>Штурмуют свои небеса</p><p class="lyr">И значит слава психонавтам<br>Слава пионерам<br>Ура первопроходцам<br>Своих беспризорных пространств<br>Своих безоглядных глубин<br>Своих многозвёздных пространств<br>Своих разноцветных глубин<br>Это наш химический дом<br>Для печальных жителей Земли</p><p class="lyr">Это наш химический дом<br>Для печальных жителей Земли<br>Это наш химический дом<br>Для печальных жителей Земли<br>Это наш химический дом<br>Для печальных жителей Земли</p></div>
+        <p>В этой песне Летов воспевает покорителей «своих беспредельных пространств», называя их психонавтами. Это авторское словообразование соединяет понятия психоделического опыта и космического путешествия. Благодаря ему возникает образ странствия по внутреннему миру человека — исследования сознания с помощью психоделического опыта. В песне противопоставлены обыденная реальность и пространство внутреннего путешествия. Герой словно углубляется в «сияющий космос внутри». Слово «новые» подчёркивает появление иного, прежде неведомого мира. Однако этот мир не идеален: герой испытывает «паническую жажду выздоравливать отсюда».</p>
+        <p>Тема исследования внутреннего мира продолжается в песне «Кто-то другой». Она раскрывается через противопоставления «здесь — там» и «реальность — сверхреальность», а также через образы зимы и весны, неба и звёзд, реки и льда.</p>
+        <p>В альбоме нашлось место и любви. В песне «Давай проверим, куда мы есть» звучит рефрен: «Давай посмотрим / Давай проверим — куда мы есть / Давай-ка глянем / Давай прикинем — где нам с тобой». Местоимения «мы» и «нам» создают ощущение доверительного, личного разговора. Особенно отчётливо тема любви звучит в песне «Резвые», которую исполняет жена Летова — Наталья Чумакова.</p>
+        <p>Альбом наполнен отсылками к вдохновителям и любимым авторам Летова. Так, песня «Кролики» перекликается с композицией Jefferson Airplane «White Rabbit», а также содержит отсылку к Григорию Поженяну и его стихотворению «Другое дерево».</p>
+        <p>На мой взгляд, и не только мой, это один из самых сильных альбомов в карьере Летова. Максим Семеляк называет его самым ярким в дискографии группы, а портал KM.ru — «столетним сияющим звездопадом». При этом альбом отходит от привычных канонов летовского творчества: резкой обсценной лексики, протеста и гражданственности. Сам музыкант объяснял это так:</p>
+        <blockquote class="quote has-face"><p>Просто альбом сделан без поправок на реальность. Никакой политики и т. д. Мне вообще было плевать на то, что здесь происходит. Впервые я создавал вещь для себя, чтобы выразить всё, что я чувствую. Поэтому я не стал ни материться, ни на кого-то нападать.</p><cite>Егор Летов, из интервью</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <p>За свою карьеру Летов обращался к самым разным темам, нередко рассматривая их с нескольких сторон. Он писал о войне, смерти, одиночестве и свободе, но прежде почти не пытался последовательно исследовать внутренний мир человека. Отдельные мотивы такого рода встречались в «Прыг-скоке» и «Сто лет одиночества», однако там скорее изображалось изменённое восприятие действительности. С выходом «Зачем снятся сны?» тема внутреннего мира получила самостоятельное развитие.</p>
+        <blockquote class="quote has-face"><p>«С окончанием "Зачем снятся сны", я считаю, что мой очередной период жизни исчерпан и плодотворно закрыт. В таких ситуациях охота заниматься новыми, неожиданными вещами, не знаю ещë, какими».</p><cite>Егор Летов</cite><img class="qface" src="letov-with-cats.webp" alt="Егор Летов с котами" width="300" height="283" loading="lazy"></blockquote>
+        <p>Однако нового периода уже не будет. 19 февраля 2008 года Егора Летова не стало: его обнаружили мёртвым в собственной квартире.</p>
+      </div>
+    </div>
+</template>
+
+<script>
+(function () {
+  // Не позволяем Android Chrome восстанавливать случайную позицию прокрутки
+  // при новом открытии сайта. Историю переходов назад/вперёд не затрагиваем.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var navEntry = window.performance && performance.getEntriesByType
+    ? performance.getEntriesByType('navigation')[0] : null;
+  if (!location.hash && (!navEntry || navEntry.type !== 'back_forward')) {
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted || location.hash) return;
+    if (!navEntry || navEntry.type !== 'back_forward') {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function () {
+        if (typeof update === 'function') update();
+      });
+    }
+  });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var doc = document.documentElement;
+  var topbar = document.querySelector('.top');
+  var nav = document.querySelector('.nav');
+  var fill = document.getElementById('fill');
+  var wirebar = document.getElementById('wirebar');
+  var allBarbs = Array.prototype.slice.call(document.querySelectorAll('.barb'));
+  var barbs = allBarbs.slice();   // активные отметки: общие или годы открытой главы
+  var CH_YEARS = {
+    1: [1982, 1984],
+    2: [1984, 1990],
+    3: [1990, 1993],
+    4: [1993, 1997],
+    5: [1997, 2008]
+  };
+  var frs = {};          // где остановился читатель в каждой главе (доля 0..1)
+  var chaptersEl = document.getElementById('chapters');
+  var discEl = document.getElementById('disc');
+  var sheet = document.getElementById('sheet');
+  var panel = document.getElementById('panel');
+  var sBody = document.getElementById('sheetBody');
+  var sLbl = document.getElementById('sheetLbl');
+  var N = 5;
+
+  var barPos = [];
+  var cur = -1;          // индекс открытой главы, -1 если окно закрыто
+  var readFrac = 0;      // сколько прочитано в открытой главе
+  var maxProg = -1;      // самая дальняя точка пути: i + доля главы
+  var pushed = false;    // окно открыто нажатием (в истории есть шаг назад)
+  var lastFocus = null;
+  var pageReturnY = 0;
+  var visited = {};
+  var ticking = false;
+  var lastW = window.innerWidth;
+
+  /* ---------- проволока ---------- */
+  function layout() {
+    // clientWidth исключает внешние границы; сама шкала не имеет внутренних
+    // отступов, поэтому проценты отметок и ширина заливки используют одну систему координат.
+    var W = wirebar ? wirebar.clientWidth : 0;
+    var n = barbs.length;
+    if (!W || !n) {
+      if (wirebar && !W) requestAnimationFrame(layout);
+      barPos = [];
+      return;
+    }
+    barPos = barbs.map(function (b, i) {
+      var p = n === 1 ? 0.5 : 0.07 + i * (0.93 - 0.07) / (n - 1);
+      b.style.left = (p * 100).toFixed(3) + '%';
+      return p;
+    });
+  }
+
+  // v: -1..0 вступление, 0..5 путь по главам (целая часть: глава, дробная: прочитанное)
+  function fracAt(v) {
+    if (!barPos.length || v <= -1) return 0;
+    if (v < 0) return barPos[0] * (1 + v);
+    var i = Math.min(barPos.length - 2, Math.floor(v));
+    var t = Math.min(1, v - i);
+    return barPos[i] + (barPos[i + 1] - barPos[i]) * t;
+  }
+
+  function hdrBottom() { return topbar ? topbar.getBoundingClientRect().bottom : 100; }
+
+  function render() {
+    var v, endReached = false, cb = -1;
+    if (cur >= 0) {
+      v = readFrac * (barbs.length - 1);
+      cb = Math.min(barbs.length - 1, Math.floor(v + 1e-6));
+    } else {
+      var h = hdrBottom();
+      var top = chaptersEl ? chaptersEl.getBoundingClientRect().top + window.scrollY - h : 1;
+      var sp = top > 4 ? Math.min(1, Math.max(0, window.scrollY / top)) : 1;
+      endReached = discEl ? discEl.getBoundingClientRect().top < window.innerHeight * 0.6 : false;
+      v = Math.max(maxProg, sp - 1, endReached ? N : -1);
+    }
+    var f = fracAt(v);
+    fill.style.clipPath = 'inset(0 ' + ((1 - f) * 100).toFixed(2) + '% 0 0)';
+    barbs.forEach(function (b, i) {
+      b.classList.toggle('passed', barPos[i] <= f + 0.0005);
+      b.classList.toggle('current', cur >= 0 ? i === cb : (endReached && i === N));
+    });
+  }
+
+  /* ---------- параллакс призрачных надписей на странице ---------- */
+  var ghosts = Array.prototype.slice.call(document.querySelectorAll('main .band .ghost'));
+  var heroGhost = document.getElementById('heroGhost');
+  function update() {
+    render();
+    if (!reduce) {
+      var vh = window.innerHeight;
+      ghosts.forEach(function (g) {
+        var r = g.parentNode.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var mid = r.top + r.height / 2 - vh / 2;
+        var speed = parseFloat(g.getAttribute('data-speed')) || 0.2;
+        g.style.transform = 'translateX(' + (-mid * speed).toFixed(1) + 'px)';
+      });
+      if (heroGhost) heroGhost.style.transform = 'translateY(' + (window.scrollY * 0.18).toFixed(1) + 'px)';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    lastW = window.innerWidth;
+    layout(); placeSheet(); update();
+  }, { passive: true });
+  // Android Chrome меняет visual viewport при появлении/скрытии системных панелей.
+  // ResizeObserver также ловит реальные изменения ширины шапки без смены innerWidth.
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function () {
+      layout(); placeSheet(); update();
+    }, { passive: true });
+  }
+  // Пересчитываем положение звеньев при любом изменении ширины самой шкалы.
+  // На Android ширина шапки может меняться без обычного resize окна.
+  if (window.ResizeObserver && wirebar) {
+    var wireResizeObserver = new ResizeObserver(function () {
+      layout();
+      render();
+    });
+    wireResizeObserver.observe(wirebar);
+  }
+
+  /* ---------- собственная плавная прокрутка ---------- */
+  function centerLink(a) {
+    if (!nav || !a) return;
+    var left = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    try { nav.scrollTo({ left: left, behavior: 'smooth' }); } catch (err) { nav.scrollLeft = left; }
+  }
+  var anim = null;
+  function stopAnim() { if (anim) { cancelAnimationFrame(anim.id); anim = null; } }
+  function goTo(y) {
+    stopAnim();
+    var maxY = doc.scrollHeight - window.innerHeight;
+    y = Math.max(0, Math.min(maxY, y));
+    var from = window.scrollY, dist = y - from;
+    if (reduce || Math.abs(dist) < 2) { window.scrollTo(0, y); return; }
+    var dur = Math.min(1100, Math.max(400, Math.abs(dist) * 0.4)), t0 = null;
+    var state = { id: 0 };
+    anim = state;
+    function frame(t) {
+      if (anim !== state) return;
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, from + dist * e);
+      if (k < 1) state.id = requestAnimationFrame(frame); else anim = null;
+    }
+    state.id = requestAnimationFrame(frame);
+  }
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (n) {
+    window.addEventListener(n, stopAnim, { passive: true });
+  });
+
+  /* ---------- окно главы ---------- */
+  var titles = [], years = [];
+  for (var t = 1; t <= N; t++) {
+    var tpl = document.getElementById('tpl-' + t);
+    var h2 = tpl && tpl.content.querySelector('h2');
+    titles.push(h2 ? h2.textContent : 'Глава ' + t);
+  }
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.chcard'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var navMap = {};
+  links.forEach(function (a) { navMap[a.getAttribute('href').slice(1)] = a; });
+
+  function setNavCurrent(id) {
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (navMap[id]) { navMap[id].setAttribute('aria-current', 'true'); centerLink(navMap[id]); }
+  }
+
+  function clearCb() {
+    Array.prototype.slice.call(wirebar.querySelectorAll('.cb')).forEach(function (b) { wirebar.removeChild(b); });
+  }
+  function enterChapterScale(n) {
+    clearCb();
+    var ys = CH_YEARS[n] || [];
+    allBarbs.forEach(function (b) { b.hidden = true; });
+    var made = ys.map(function (y, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'barb cb';
+      b.setAttribute('aria-label', y + ' год: перейти к этой части главы');
+      b.innerHTML = '<span class="x"></span><span class="yr">' + y + '</span>';
+      b.addEventListener('click', function () {
+        var range = sBody.scrollHeight - sBody.clientHeight;
+        sBody.scrollTo({ top: range * k / (ys.length - 1), behavior: reduce ? 'auto' : 'smooth' });
+      });
+      wirebar.appendChild(b);
+      return b;
+    });
+    barbs = made;
+    requestAnimationFrame(function () { layout(); render(); });
+  }
+  function leaveChapterScale() {
+    clearCb();
+    allBarbs.forEach(function (b) { b.hidden = false; });
+    barbs = allBarbs.slice();
+    requestAnimationFrame(function () { layout(); render(); });
+  }
+
+  /* память о прочитанном: возвращаясь, читатель видит, где остановился */
+  var KEY = 'letov-progress-v1';
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ max: maxProg, vis: visited, fr: frs })); } catch (err) {}
+  }
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d && typeof d.max === 'number') {
+        maxProg = Math.min(N, Math.max(-1, d.max));
+        visited = d.vis || {};
+        frs = d.fr || {};
+      }
+    } catch (err) {}
+  }
+
+  function placeSheet() {
+    // На мобильных верхняя панель скрывается при открытии главы,
+    // поэтому окно главы должно занимать всю высоту экрана.
+    sheet.style.top = (window.matchMedia('(max-width: 760px)').matches ? 0 : Math.max(0, hdrBottom())) + 'px';
+  }
+
+  function mkLink(n, kind) {
+    var a = document.createElement('a');
+    a.className = 'chlink ' + kind;
+    var k = document.createElement('span'); k.className = 'k';
+    var tt = document.createElement('span'); tt.className = 't';
+    if (n >= 1 && n <= N) {
+      a.setAttribute('href', '#chapter-' + n);
+      k.textContent = (kind === 'prev' ? '← Этап ' : 'Этап ') + n + (kind === 'next' ? ' →' : '');
+      tt.textContent = titles[n - 1];
+    } else {
+      a.setAttribute('href', '#c6');
+      k.textContent = 'Дальше →';
+      tt.textContent = 'Альбомы по годам';
+    }
+    a.appendChild(k); a.appendChild(tt);
+    return a;
+  }
+  function buildNav(n) {
+    var box = document.createElement('div');
+    box.className = 'chnav gutter';
+    var inner = document.createElement('div');
+    inner.className = 'chnav-in';
+    if (n > 1) inner.appendChild(mkLink(n - 1, 'prev'));
+    inner.appendChild(mkLink(n < N ? n + 1 : 0, 'next'));
+    box.appendChild(inner);
+    return box;
+  }
+
+  function markRead() {
+    cards.forEach(function (c) {
+      var n = +c.getAttribute('data-ch');
+      var on = !!visited[n];
+      var fr = frs[n] || 0;
+      c.classList.toggle('read', on);
+      var gl = c.querySelector('.gl');
+      if (gl) gl.textContent = !on ? 'Читать' : (fr >= 0.97 ? 'Прочитано · снова' : (fr > 0.03 ? 'Продолжить · ' + Math.round(fr * 100) + '%' : 'Читать'));
+    });
+  }
+
+  function openSheet(n) {
+    var tpl = document.getElementById('tpl-' + n);
+    if (!tpl) return;
+    var wasOpen = cur >= 0;
+    if (!wasOpen) pageReturnY = window.scrollY || window.pageYOffset || 0;
+    cur = n - 1;
+    panel.className = 'panel ' + (tpl.getAttribute('data-tone') || 'light');
+    sBody.innerHTML = '';
+    sBody.appendChild(tpl.content.cloneNode(true));
+    stopTape();
+    var lyrics = sBody.querySelector('.note');
+    var txt = sBody.querySelector('.text');
+    if (lyrics && lyrics.parentNode) lyrics.parentNode.insertBefore(buildTape(n), lyrics);
+    else if (txt) txt.appendChild(buildTape(n));
+    sBody.appendChild(buildNav(n));
+    sBody.scrollTop = 0;
+    sLbl.textContent = 'Этап ' + n + ' из ' + N + ' · ' + titles[n - 1];
+    readFrac = 0;
+    maxProg = Math.max(maxProg, cur);
+    visited[n] = true;
+    enterChapterScale(n);
+    var back = frs[n] || 0;
+    if (back > 0.03 && back < 0.97) {
+      var rg = sBody.scrollHeight - sBody.clientHeight;
+      if (rg > 24) {
+        sBody.scrollTop = rg * back;
+        readFrac = back;
+        // На телефоне не оставляем верхнюю строку абзаца обрезанной:
+        // после восстановления позиции привязываемся к началу ближайшего блока.
+        requestAnimationFrame(function () {
+          if (cur !== n - 1) return;
+          var blocks = sBody.querySelectorAll('.text .col > p, .text .col > figure, .text .col > blockquote, .text .col > h3, .text .col > .note');
+          var bodyTop = sBody.getBoundingClientRect().top;
+          var target = null;
+          var targetTop = 0;
+          for (var bi = 0; bi < blocks.length; bi++) {
+            var top = blocks[bi].getBoundingClientRect().top - bodyTop + sBody.scrollTop;
+            if (top <= sBody.scrollTop + 2) { target = blocks[bi]; targetTop = top; }
+            else break;
+          }
+          if (target) sBody.scrollTop = Math.max(0, targetTop);
+        });
+      }
+    }
+    markRead();
+    save();
+    placeSheet();
+    if (!wasOpen) {
+      lastFocus = document.activeElement;
+      doc.classList.add('modal-open');
+      sheet.classList.add('open');
+      sheet.setAttribute('aria-hidden', 'false');
+    }
+    try { panel.focus({ preventScroll: true }); } catch (err) { panel.focus(); }
+    setNavCurrent('chapters');
+    render();
+  }
+
+  function closeSheet() {
+    if (cur < 0) return;
+    cur = -1;
+    pushed = false;
+    stopTape();
+    leaveChapterScale();
+    markRead();
+    save();
+    setTimeout(playPending, 120);
+    sheet.classList.remove('open');
+    sheet.setAttribute('aria-hidden', 'true');
+    doc.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (err) {} }
+    lastFocus = null;
+    // Android browsers may reset the document to the top when the hash/modal changes.
+    // Restore the exact position from which the reader opened the chapter.
+    requestAnimationFrame(function () {
+      window.scrollTo(0, pageReturnY);
+      requestAnimationFrame(update);
+    });
+    update();
+  }
+
+  function closeByUser() {
+    if (cur < 0) return;
+    if (pushed) {
+      history.back();
+      setTimeout(function () { if (cur >= 0) location.hash = 'chapters'; }, 450);
+    } else {
+      location.hash = 'chapters';
+    }
+  }
+
+  function route() {
+    var m = /^#chapter-([1-5])$/.exec(location.hash);
+    if (m) { if (cur !== +m[1] - 1) openSheet(+m[1]); }
+    else if (cur >= 0) closeSheet();
+  }
+  window.addEventListener('hashchange', route);
+
+  var sTick = false;
+  sBody.addEventListener('scroll', function () {
+    if (sTick) return;
+    sTick = true;
+    requestAnimationFrame(function () {
+      sTick = false;
+      if (cur < 0) return;
+      var st = sBody.scrollTop, range = sBody.scrollHeight - sBody.clientHeight;
+      readFrac = range > 24 ? Math.min(1, st / range) : 0;
+      maxProg = Math.max(maxProg, cur + readFrac);
+      frs[cur + 1] = readFrac;
+      save();
+      render();
+      if (!reduce) {
+        var gs = sBody.querySelectorAll('.ghost');
+        for (var i = 0; i < gs.length; i++) gs[i].style.transform = 'translateX(' + (-st * 0.2).toFixed(1) + 'px)';
+      }
+    });
+  }, { passive: true });
+
+  document.getElementById('sClose').addEventListener('click', closeByUser);
+  document.getElementById('scrim').addEventListener('click', closeByUser);
+  document.addEventListener('keydown', function (e) {
+    if (cur < 0) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeByUser(); return; }
+    if (e.key === 'Tab') {
+      var f = panel.querySelectorAll('a[href], button:not([disabled])');
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1], a = document.activeElement;
+      if (e.shiftKey && (a === first || a === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+      else if (!panel.contains(a)) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (/^chapter-[1-5]$/.test(id)) {
+      e.preventDefault();
+      if (cur >= 0) {
+        location.replace('#' + id);
+        route();
+      } else {
+        pushed = true;
+        location.hash = id;
+        route();
+      }
+      return;
+    }
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (cur >= 0) return; // окно открыто: браузер сам перейдёт по ссылке, а route закроет окно
+    e.preventDefault();
+    var offset = hdrBottom();
+    goTo(id === 'top' ? 0 : el.getBoundingClientRect().top + window.scrollY - offset);
+  });
+
+  /* ---------- кассеты: собирательство ---------- */
+  // Кассета попадает в коллекцию только после запуска записи.
+  var TAPES = {
+    1: { title: 'Шизанувшийся рокер', album: 'Всякие картинки', theme: 'rocker', src: 'cassette-1.mp3', note: 'Ночь, ритуал и два «я» одного героя.' },
+    2: { title: 'Всё идёт по плану', album: 'Всё идёт по плану', theme: 'plan', src: 'cassette-2.mp3', note: 'Четыре аккорда, сатира на плановую экономику и перестройку.' },
+    3: { title: 'Про дурачка', album: 'Прыг-скок: детские песенки', theme: 'fool', src: 'cassette-3.m4a', note: 'Фольклорные мотивы, смерть и парадоксы изменённого сознания.' },
+    4: { title: 'У войны не женское лицо', album: 'Невыносимая лёгкость бытия', theme: 'state', src: 'cassette-4.m4a', note: 'Война, женские образы и весенние метафоры.' },
+    5: { title: 'Слава психонавтам', album: 'Зачем снятся сны?', theme: 'love', src: 'cassette-5.m4a', note: 'Путешествие во внутренний мир и пространство сознания.' }
+  };
+  function gridLines(w, h, step, col) {
+    var d = '', x, y;
+    for (x = step; x < w; x += step) d += 'M' + x + ' 0V' + h;
+    for (y = step; y < h; y += step) d += 'M0 ' + y + 'H' + w;
+    return '<path d="' + d + '" stroke="' + col + '" stroke-width="1" fill="none"/>';
+  }
+  var THEMES = {
+    rocker: {
+      shell: '#151515', label: '#1b1010', ink: '#f0e9dc', strip: '#b3261e', stripInk: '#f0e9dc', reel: '#d8d6cd', screw: '#454545', base: '#0a0a0a',
+      art: '<rect width="280" height="102" fill="#1b1010"/>' +
+        '<g fill="none" stroke="#b3261e" stroke-width="1.6"><circle cx="215" cy="62" r="16"/><circle cx="215" cy="62" r="28" stroke-dasharray="3 5"/><circle cx="215" cy="62" r="40" stroke-dasharray="2 7"/></g>' +
+        '<path d="M190 62 Q215 40 240 62 Q215 84 190 62Z" fill="none" stroke="#f0e9dc" stroke-width="2"/><circle cx="215" cy="62" r="7" fill="#b3261e"/>' +
+        '<path d="M34 20 v30 a3.5 3.5 0 0 0 7 0 v-30z M78 20 v48 a4.5 4.5 0 0 0 9 0 v-48z M128 20 v22 a3.5 3.5 0 0 0 7 0 v-22z M160 20 v36 a3 3 0 0 0 6 0 v-36z" fill="#b3261e"/>'
+    },
+    plan: {
+      shell: '#56624f', label: '#ecebe6', ink: '#111111', strip: '#111111', stripInk: '#ecebe6', reel: '#ecebe6', screw: '#2b3327', base: '#3f4939',
+      art: '<rect width="280" height="102" fill="#ecebe6"/>' + gridLines(280, 102, 14, '#cbc8bd') +
+        '<g fill="#b3261e"><rect x="150" y="72" width="14" height="8"/><rect x="170" y="67" width="14" height="13"/><rect x="190" y="61" width="14" height="19"/><rect x="210" y="54" width="14" height="26"/><rect x="230" y="46" width="14" height="34"/></g>' +
+        '<path d="M146 76 L262 44" stroke="#111" stroke-width="2.2" fill="none"/><path d="M262 44 l-10 0.5 l4 -8 z" fill="#111" transform="rotate(14 262 44)"/>' +
+        '<g transform="rotate(-7 52 68)"><rect x="24" y="52" width="64" height="26" fill="none" stroke="#b3261e" stroke-width="2.5"/><text x="56" y="73" text-anchor="middle" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="19" letter-spacing="2" fill="#b3261e">ПЛАН</text></g>'
+    },
+    fool: {
+      shell: '#c9a43a', label: '#f1e7c8', ink: '#1a1a1a', strip: '#1a1a1a', stripInk: '#f1e7c8', reel: '#f1e7c8', screw: '#7a6420', base: '#a8872c',
+      art: '<rect width="280" height="102" fill="#f1e7c8"/>' +
+        '<g fill="none" stroke="#b3261e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 66 q6 -10 12 0 t12 0 t12 0"/><path d="M30 50 l5 9 M30 59 l5 -9"/><path d="M82 48 v10 M77 53 h10"/><path d="M150 60 q8 -14 16 0 q-6 8 -12 2"/></g>' +
+        '<circle cx="230" cy="64" r="15" fill="#fff6d8" stroke="#1a1a1a" stroke-width="2.4"/>' +
+        '<circle cx="225" cy="61" r="2.1" fill="#1a1a1a"/><circle cx="236" cy="62.5" r="2.1" fill="#1a1a1a"/>' +
+        '<path d="M222 70 q8 7 17 -2" stroke="#1a1a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<path d="M216 52 Q213 38 224 38 Q229 45 230 49 Q231 45 236 38 Q247 38 244 52 Z" fill="#b3261e" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>' +
+        '<circle cx="224" cy="38" r="2.6" fill="#e8d36a" stroke="#1a1a1a" stroke-width="1.2"/><circle cx="236" cy="38" r="2.6" fill="#e8d36a" stroke="#1a1a1a" stroke-width="1.2"/>'
+    },
+    state: {
+      shell: '#3b4048', label: '#d6d3c8', ink: '#1b1b1b', strip: '#b3261e', stripInk: '#f1ede2', reel: '#d6d3c8', screw: '#20242a', base: '#2b2f36',
+      art: '<rect width="280" height="102" fill="#d6d3c8"/>' +
+        '<rect x="150" y="0" width="130" height="40" fill="#b3261e"/>' +
+        '<g fill="none" stroke="#f1ede2" stroke-width="2" stroke-linecap="round"><path d="M166 38 Q204 6 250 12"/><path d="M172 42 Q206 16 242 18"/><path d="M180 46 Q208 26 234 26"/></g>' +
+        '<g stroke="#8a877c" stroke-width="1.4" stroke-linecap="round"><path d="M158 40 l-7 14 M172 40 l-7 14 M186 40 l-7 14 M200 40 l-7 14 M214 40 l-7 14 M228 40 l-7 14 M242 40 l-7 14 M256 40 l-7 14 M270 40 l-7 14"/></g>' +
+        '<g stroke="#c9a43a" stroke-width="2" stroke-linecap="round"><path d="M16 96 V58 M32 96 V52 M48 96 V60 M64 96 V54 M80 96 V62 M96 96 V56 M112 96 V64 M128 96 V58"/></g>' +
+        '<g fill="#c9a43a"><path d="M32 52 l-4 -8 4 3 4 -3 z M64 54 l-4 -8 4 3 4 -3 z M96 56 l-4 -8 4 3 4 -3 z M128 58 l-4 -8 4 3 4 -3 z"/></g>'
+    },
+    love: {
+      shell: '#1c1428', label: '#120c1e', ink: '#f4efe6', strip: '#c8b8ea', stripInk: '#120c1e', reel: '#c8b8ea', screw: '#6a5a90', base: '#120c1e',
+      art: '<rect width="280" height="102" fill="#120c1e"/>' +
+        '<g fill="#c8b8ea"><circle cx="30" cy="20" r="1.4"/><circle cx="66" cy="34" r="1"/><circle cx="104" cy="16" r="1.5"/><circle cx="140" cy="36" r="1.1"/><circle cx="58" cy="66" r="1.2"/><circle cx="96" cy="80" r="1"/><circle cx="262" cy="30" r="1.4"/><circle cx="246" cy="86" r="1"/><circle cx="268" cy="66" r="1.2"/></g>' +
+        '<g fill="none" stroke="#8d7fc0" stroke-width="1.1" stroke-dasharray="2 4"><ellipse cx="60" cy="52" rx="34" ry="10" transform="rotate(-18 60 52)"/></g>' +
+        '<g transform="translate(196 8)"><path d="M20 0 Q15 16 17 30 L23 30 Q25 16 20 0Z" fill="#c8b8ea"/><circle cx="20" cy="13" r="3.6" fill="#120c1e" stroke="#8d7fc0" stroke-width="1.2"/><path d="M13 30 L8 40 M27 30 L32 40 M20 32 L20 44" stroke="#e8a33d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 22 Q4 18 2 10 M28 22 Q36 18 38 10" stroke="#8d7fc0" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="2" cy="10" r="2" fill="#c8b8ea"/><circle cx="38" cy="10" r="2" fill="#c8b8ea"/></g>' +
+        '<g transform="translate(30 54)" fill="none" stroke="#c8b8ea" stroke-width="2" stroke-linejoin="round"><path d="M0 30 V12 L16 0 L32 12 V30 Z"/><path d="M11 30 V19 h10 v11"/></g>' +
+        '<circle cx="52" cy="88" r="6" fill="none" stroke="#e8a33d" stroke-width="1.4" stroke-dasharray="2 3"/>'
+    }
+  };
+  function reelSVG(cx, cy, col) {
+    var p = '';
+    [0, 60, 120, 180, 240, 300].forEach(function (a) {
+      var r = a * Math.PI / 180;
+      p += 'M' + cx + ' ' + cy + 'L' + (cx + 15 * Math.sin(r)).toFixed(1) + ' ' + (cy - 15 * Math.cos(r)).toFixed(1);
+    });
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="20" fill="#2a1f1a"/>' +
+      '<g class="reel"><circle cx="' + cx + '" cy="' + cy + '" r="16" fill="none" stroke="' + col + '" stroke-width="3"/><path d="' + p + '" stroke="' + col + '" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>';
+  }
+  function cassetteSVG(n) {
+    var T = TAPES[n], th = THEMES[T.theme];
+    var tsize = Math.min(25, Math.floor(255 / (T.title.length * 0.52)));
+    var s = '<svg viewBox="0 0 320 200" role="img" aria-label="Кассета ГрОб Records: ' + T.title + '" focusable="false">';
+    s += '<rect x="2" y="2" width="316" height="196" rx="12" fill="' + th.shell + '" stroke="#000" stroke-opacity=".55" stroke-width="2"/>';
+    [[13, 13], [307, 13], [13, 187], [307, 187]].forEach(function (c) {
+      s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="3.4" fill="' + th.screw + '"/>';
+    });
+    s += '<rect x="20" y="16" width="280" height="102" rx="4" fill="' + th.label + '"/>';
+    s += '<svg x="20" y="16" width="280" height="102" viewBox="0 0 280 102">' + th.art + '</svg>';
+    s += '<rect x="20" y="22" width="280" height="36" fill="' + th.label + '" fill-opacity=".88"/>';
+    s += '<text x="32" y="49" font-family="Caveat, cursive" font-weight="700" font-size="' + tsize + '" fill="' + th.ink + '">' + T.title + '</text>';
+    s += '<circle cx="287" cy="38" r="8" fill="none" stroke="' + th.ink + '" stroke-width="1.5"/><text x="287" y="42" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="600" font-size="10" fill="' + th.ink + '">A</text>';
+    s += '<rect x="20" y="96" width="280" height="22" fill="' + th.strip + '"/>';
+    s += '<text x="32" y="112" font-family="Oswald, Arial Narrow, sans-serif" font-weight="600" font-size="14" letter-spacing="1.6" fill="' + th.stripInk + '">ГрОб Records</text>';
+    s += '<g fill="none" stroke="' + th.stripInk + '" stroke-width="1.1"><path d="M140 107 C147 102 154 102 160 107 C166 112 173 112 180 107 C187 102 194 102 200 107 C206 112 213 112 220 107 C227 102 234 102 240 107"/><path d="M140 107 C147 112 154 112 160 107 C166 102 173 102 180 107 C187 112 194 112 200 107 C206 102 213 102 220 107 C227 112 234 112 240 107"/></g>';
+    s += '<text x="292" y="111.5" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="' + th.stripInk + '">GR-0' + n + '</text>';
+    s += '<path d="M62 198 L84 168 L236 168 L258 198 Z" fill="' + th.base + '"/>';
+    s += '<rect x="76" y="124" width="168" height="42" rx="21" fill="#0d0d0d"/>';
+    s += reelSVG(112, 145, th.reel) + reelSVG(208, 145, th.reel);
+    s += '<g fill="#0d0d0d"><circle cx="100" cy="184" r="2.6"/><circle cx="220" cy="184" r="2.6"/></g>';
+    return s + '</svg>';
+  }
+
+  var collected = {};
+  var pendingNew = [];
+  var TKEY = 'letov-cassettes-v1';
+  function saveTapes() { try { localStorage.setItem(TKEY, JSON.stringify(collected)); } catch (err) {} }
+  function loadTapes() {
+    try { var d = JSON.parse(localStorage.getItem(TKEY) || 'null'); if (d && typeof d === 'object') collected = d; } catch (err) {}
+  }
+  function renderShelf() {
+    var g = document.getElementById('shelfGrid');
+    if (!g) return;
+    var k = 0, h = '', n;
+    for (n = 1; n <= N; n++) {
+      if (collected[n]) {
+        k++;
+        h += '<a class="slot got" href="#chapter-' + n + '" data-n="' + n + '" aria-label="Кассета «' + TAPES[n].title + '»: открыть главу">' +
+             cassetteSVG(n) + '<span class="cap">Этап ' + n + ' · ' + TAPES[n].title + '</span></a>';
+      } else {
+        h += '<div class="slot empty"><div class="ph" aria-hidden="true"><span>Этап ' + n + '</span></div><span class="cap">ещё не собрана</span></div>';
+      }
+    }
+    g.innerHTML = h;
+    var players = document.getElementById('shelfPlayers');
+    if (players) {
+      players.innerHTML = '';
+      for (n = 1; n <= N; n++) {
+        // На главной всегда видны все пять кассетных плееров,
+        // но управление записью открывается только после сбора кассеты в главе.
+        var player = buildTape(n, true);
+        player.classList.add('shelf-player');
+        players.appendChild(player);
+      }
+    }
+    var c = document.getElementById('shelfCount');
+    if (c) c.textContent = k;
+  }
+  function playPending() {
+    if (!pendingNew.length) return;
+    var list = pendingNew.slice();
+    pendingNew = [];
+    var sh = document.getElementById('shelf');
+    if (sh) goTo(sh.getBoundingClientRect().top + window.scrollY - hdrBottom() - 12);
+    list.forEach(function (n) {
+      var el = document.querySelector('.slot.got[data-n="' + n + '"]');
+      if (el) { el.classList.add('new'); setTimeout(function () { el.classList.remove('new'); }, 1400); }
+    });
+  }
+  var toastEl = document.getElementById('toast'), toastT = 0;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 4200);
+  }
+
+  var ta = new Audio();
+  ta.preload = 'metadata';
+  var pendingSeek = null;
+  var tapeCtx = null;
+  function fmt(t) { t = Math.max(0, Math.floor(t || 0)); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function stopTape() {
+    try { ta.pause(); } catch (err) {}
+    tapeCtx = null;
+  }
+  function collect(n, box) {
+    var fresh = !collected[n];
+    collected[n] = true;
+    saveTapes();
+    if (fresh) {
+      renderShelf();
+      pendingNew.push(n);
+      toast('Кассета «' + TAPES[n].title + '» перенесена в коллекцию на главной странице');
+    }
+    if (box) {
+      var m = box.querySelector('.msg');
+      if (m) m.innerHTML = 'Кассета стоит на полке на главной странице. <a href="#shelf">К коллекции →</a>';
+      if (fresh && !reduce) {
+        box.classList.add('flying');
+        setTimeout(function () { box.classList.remove('flying'); box.classList.add('done'); }, 950);
+      } else {
+        box.classList.add('done');
+      }
+    }
+  }
+  ta.addEventListener('timeupdate', function () {
+    if (!tapeCtx || !ta.duration) return;
+    var f = Math.min(1, ta.currentTime / ta.duration);
+    if (tapeCtx.fill) tapeCtx.fill.style.clipPath = 'inset(0 ' + ((1 - f) * 100).toFixed(2) + '% 0 0)';
+    if (tapeCtx.seek && !tapeCtx.box._drag) tapeCtx.seek.value = Math.round(f * 1000);
+    if (tapeCtx.time) tapeCtx.time.textContent = fmt(ta.currentTime) + ' / ' + fmt(ta.duration);
+  });
+  ta.addEventListener('loadedmetadata', function () {
+    if (pendingSeek !== null && ta.duration && isFinite(ta.duration)) {
+      ta.currentTime = pendingSeek * ta.duration;
+      pendingSeek = null;
+    }
+    if (tapeCtx && tapeCtx.time && ta.duration) tapeCtx.time.textContent = fmt(ta.currentTime) + ' / ' + fmt(ta.duration);
+  });
+  ta.addEventListener('play', function () {
+    if (!tapeCtx) return;
+    tapeCtx.box.classList.add('playing');
+    if (tapeCtx.btn) tapeCtx.btn.textContent = '❚❚ Пауза';
+    // достаточно включить запись: кассета уходит на полку
+    if (!collected[tapeCtx.n] && !tapeCtx.box.classList.contains('shelf-player')) collect(tapeCtx.n, tapeCtx.box);
+  });
+  ta.addEventListener('pause', function () {
+    if (!tapeCtx) return;
+    tapeCtx.box.classList.remove('playing');
+    if (tapeCtx.btn) tapeCtx.btn.textContent = '▶ Слушать';
+  });
+  ta.addEventListener('ended', function () {
+    if (!tapeCtx) return;
+    var c = tapeCtx;
+    c.box.classList.remove('playing');
+    if (c.btn) c.btn.textContent = '▶ Слушать снова';
+    if (!c.box.classList.contains('shelf-player')) collect(c.n, c.box);
+  });
+  ta.addEventListener('error', function () {
+    if (!tapeCtx) return;
+    var m = tapeCtx.box.querySelector('.msg');
+    if (m) m.textContent = 'Запись не загрузилась. Попробуйте запустить её позже.';
+  });
+
+  function buildTape(n, shelfMode) {
+    var T = TAPES[n], hasSrc = !!T.src, got = !!collected[n];
+    var available = hasSrc && (!shelfMode || got);
+    var box = document.createElement('section');
+    box.className = 'tape tape-theme-' + T.theme + (got ? ' done' : '');
+    box.setAttribute('aria-label', 'Кассета: ' + T.title);
+    box.innerHTML =
+      (shelfMode ? '' : '<div class="cass-box">' + cassetteSVG(n) + '</div>') +
+      (shelfMode ? '<div class="deck-head"><span>ГрОб Records</span><span class="deck-album"></span></div>' : '') +
+      '<div class="info"><p class="k">СТОРОНА А · ДОРОЖКА 0' + n + '</p><h3 class="tt"></h3><p class="d"></p>' +
+      '<div class="row">' +
+      (available ? '<button type="button" class="tbtn" data-act="play">▶ Слушать</button><span class="ttime">0:00</span>' : (shelfMode && !got ? '<span class="tape-locked">◼ ОЖИДАЕТ СБОРА</span>' : '')) +
+      '</div>' +
+      (available ? '<div class="prog"><div class="t"></div><div class="f"></div><input class="seek-in" type="range" min="0" max="1000" step="1" value="0" aria-label="Перемотка записи"></div>' : '') +
+      '<p class="msg" role="status"></p></div>';
+    box.querySelector('.tt').textContent = T.title;
+    var albumLabel = box.querySelector('.deck-album');
+    if (albumLabel) albumLabel.textContent = 'Альбом: ' + T.album;
+    box.querySelector('.d').textContent = T.note + (shelfMode && !got ? ' Сначала соберите кассету на странице соответствующей главы.' : (hasSrc && !got ? ' Запустите запись, чтобы добавить кассету в коллекцию.' : ''));
+    var msg = box.querySelector('.msg');
+    if (shelfMode && !got) msg.textContent = 'Плеер готов, но запись пока не разблокирована. Соберите кассету в главе ' + n + '.';
+    else if (got && hasSrc) msg.innerHTML = 'Кассета собрана. Запись доступна.';
+    else if (!hasSrc) msg.textContent = 'Запись пока не опубликована.';
+    function attach() {
+      if (shelfMode && !collected[n]) return;
+      if (!T.src) return;
+      if (!tapeCtx || tapeCtx.box !== box) {
+        try { ta.pause(); } catch (err) {}
+        tapeCtx = { n: n, box: box, btn: box.querySelector('[data-act="play"]'), fill: box.querySelector('.prog .f'),
+                    time: box.querySelector('.ttime'), seek: box.querySelector('.seek-in') };
+        ta.src = T.src;
+      }
+    }
+    var seekEl = box.querySelector('.seek-in');
+    if (seekEl) {
+      seekEl.addEventListener('pointerdown', function () { box._drag = true; });
+      seekEl.addEventListener('change', function () { box._drag = false; });
+      seekEl.addEventListener('pointerup', function () { box._drag = false; });
+      seekEl.addEventListener('input', function () {
+        attach();
+        var f = seekEl.value / 1000;
+        if (tapeCtx.fill) tapeCtx.fill.style.clipPath = 'inset(0 ' + ((1 - f) * 100).toFixed(2) + '% 0 0)';
+        if (ta.duration && isFinite(ta.duration)) ta.currentTime = f * ta.duration; else pendingSeek = f;
+      });
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-act]') : null;
+      if (!b) return;
+      attach();
+      if (!tapeCtx || tapeCtx.box !== box) return;
+      if (ta.paused) { var pr = ta.play(); if (pr && pr.catch) pr.catch(function () {}); } else { ta.pause(); }
+    });
+    return box;
+  }
+
+  /* ---------- меню: подсветка раздела ---------- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && navMap[e.target.id] && cur < 0) setNavCurrent(e.target.id);
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    Object.keys(navMap).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  /* ---------- лента альбомов ---------- */
+  var rail = document.getElementById('rail');
+  function step() { var c = rail.querySelector('.card'); return c ? c.getBoundingClientRect().width + 18 : 300; }
+  document.getElementById('next').addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: 'smooth' }); });
+  document.getElementById('prev').addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  rail.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { rail.scrollBy({ left: step(), behavior: 'smooth' }); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -step(), behavior: 'smooth' }); e.preventDefault(); }
+  });
+
+  load();
+  loadTapes();
+  renderShelf();
+  markRead();
+  layout();
+  update();
+  route();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); update(); });
+  window.addEventListener('load', function () { layout(); update(); });
+  if (window.ResizeObserver && wirebar) {
+    var wireObserver = new ResizeObserver(function () { layout(); update(); });
+    wireObserver.observe(wirebar);
+  }
+  requestAnimationFrame(function () { layout(); update(); });
+})();
+</script>
+
+</body></html>
